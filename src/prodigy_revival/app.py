@@ -90,7 +90,7 @@ class App:
         self.scores = ScoreService(self.db)
         self.config = SettingsStore(self.db)
         self.hub = Hub()
-        self.login_limiter = RateLimiter(12, 900)  # sign-on attempts per IP per 15 minutes
+        self.login_limiter = RateLimiter(12, 900)  # failed sign-ons per IP per 15 minutes
         self.register_limiter = RateLimiter(3, 3600)  # new memberships per IP per hour
         self.instance_id = settings.instance_id or f"{socket.gethostname()}-{os.getpid()}-{uuid.uuid4().hex[:6]}"
         self.scheduler = Scheduler(self.db, self.instance_id)

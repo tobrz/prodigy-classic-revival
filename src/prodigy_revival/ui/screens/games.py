@@ -43,6 +43,7 @@ from ..kit import (
     note,
     pager,
     push,
+    read_menu_key,
 )
 from ..session import Session
 
@@ -79,7 +80,7 @@ class GamesMenu(Screen):
                 f.canvas.text(18, f.top, "(guests can play; scores are kept for members)", LIGHTGRAY, BODY_BG)
             per = draw_menu(f, items, self.st, y=2)
             await s.present(f.canvas)
-            k = await s.read_key(120)
+            k = await read_menu_key(s, self.st, 120)
             if k is None or k.name in ("notify", "resize"):
                 continue
             r = menu_key(k, items, self.st, per)
@@ -566,7 +567,7 @@ class CheckersLobby(Screen):
                 note(f, self.st.message, warn=True)
                 self.st.message = ""
             await s.present(f.canvas)
-            k = await s.read_key(30)
+            k = await read_menu_key(s, self.st, 30)
             if k is None or k.name in ("notify", "resize"):
                 continue
             r = menu_key(k, items, self.st, per)

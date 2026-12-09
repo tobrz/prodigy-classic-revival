@@ -21,6 +21,7 @@ from ..kit import (
     new_frame,
     pager,
     push,
+    read_menu_key,
 )
 from ..session import Session
 from .common import fmt_time
@@ -61,7 +62,7 @@ class MailMenu(Screen):
                           "Address mail to a MEMBER ID.", LIGHTGRAY, BODY_BG)
             per = draw_menu(f, items, self.st, y=3)
             await s.present(f.canvas)
-            k = await s.read_key(120)
+            k = await read_menu_key(s, self.st, 120)
             if k is None or k.name in ("notify", "resize"):
                 s.pop_notices("mail")
                 continue
@@ -128,7 +129,7 @@ class Folder(Screen):
                 f.canvas.text(4, f.top + 3, "There are no messages here.", WHITE, BODY_BG)
             per = draw_menu(f, items, self.st, y=2, width=74)
             await s.present(f.canvas)
-            k = await s.read_key(120)
+            k = await read_menu_key(s, self.st, 120)
             if k is None or k.name in ("notify", "resize"):
                 continue
             r = menu_key(k, items, self.st, per)

@@ -99,6 +99,9 @@ class NewsService:
         self.store = store
         self.retention = timedelta(days=retention_days)
         self.refresh_interval = refresh_interval
+        # feeds download concurrently, but de-duplication + insert must be serial, or two sources
+        # carrying the same story could both insert it before either commits
+        self._insert_lock = asyncio.Lock()
 
     async def seed_sources(self, path: Path | None = None) -> int:
         """Load the feed list into the database if no sources exist yet."""
@@ -149,7 +152,7 @@ class NewsService:
             log.warning("feed refresh failed", extra={"feed": name, "error": msg})
             raise
         new = 0
-        async with self.db.tx() as s:
+        async with self._insert_lock, self.db.tx() as s:
             existing = set((await s.execute(select(NewsItem.uid).where(NewsItem.uid.in_([i.uid for i in items])))).scalars())
             # cross-source de-duplication on near-identical headlines within the category
             recent_titles = {title_key(t) for t in (await s.execute(

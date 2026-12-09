@@ -22,6 +22,7 @@ from ..kit import (
     note,
     pager,
     push,
+    read_menu_key,
 )
 from ..session import Session
 from .common import age, fmt_time, parse_iso
@@ -34,7 +35,7 @@ async def latest_final(s: Session) -> str | None:
         if e is None:
             continue
         for day in sorted(e.data.get("days", {}), reverse=True):
-            for ev in e.data["days"][day]:
+            for ev in e.data["days"][day] or []:
                 if ev["state"] == "final" and ev["home_score"] is not None:
                     return f"{lg}: {ev['away']} {ev['away_score']}, {ev['home']} {ev['home_score']} (final)"
     return None
@@ -65,7 +66,7 @@ class SportsMenu(Screen):
                 note(f, self.st.message, warn=True)
                 self.st.message = ""
             await s.present(f.canvas)
-            k = await s.read_key(120)
+            k = await read_menu_key(s, self.st, 120)
             if k is None or k.name in ("notify", "resize"):
                 continue
             r = menu_key(k, items, self.st, per)
@@ -125,7 +126,10 @@ class Scoreboard(Screen):
             label = {-1: "YESTERDAY", 0: "TODAY", 1: "TOMORROW"}.get((dd - today).days, day)
             lines.append((f"{label} - {dd.strftime('%A, %B %d').upper()}", YELLOW))
             evs = d["days"][day]
-            if not evs:
+            if evs is None:
+                lines.append(("  Not available right now (the data service did not answer).", LIGHTRED))
+                evs = []
+            elif not evs:
                 lines.append(("  No games listed.", LIGHTGRAY))
             lines += [("  " + t, col) for t, col in (_line(e, s) for e in evs)]
             lines.append(("", WHITE))
@@ -150,7 +154,7 @@ class StandingsMenu(Screen):
             f = new_frame(s, self.title, prompt="Choose a league")
             per = draw_menu(f, items, self.st, y=1)
             await s.present(f.canvas)
-            k = await s.read_key(120)
+            k = await read_menu_key(s, self.st, 120)
             if k is None or k.name in ("notify", "resize"):
                 continue
             r = menu_key(k, items, self.st, per)

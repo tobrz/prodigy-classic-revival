@@ -32,6 +32,7 @@ from ..kit import (
     note,
     pager,
     push,
+    read_menu_key,
 )
 from ..session import Session
 from .common import age, fmt_time
@@ -81,7 +82,7 @@ class _AdminMenu(Screen):
                 note(f, self.st.message, warn=True)
                 self.st.message = ""
             await s.present(f.canvas)
-            k = await s.read_key(60)
+            k = await read_menu_key(s, self.st, 60)
             if k is None or k.name in ("notify", "resize"):
                 continue
             r = menu_key(k, items, self.st, per)

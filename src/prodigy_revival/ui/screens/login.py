@@ -115,7 +115,7 @@ async def sign_on(s: Session) -> Member | None:
         if pw is None:
             continue
         ip = s.term.peer
-        if not app.login_limiter.allow(ip):
+        if app.login_limiter.count(ip) >= app.login_limiter.limit:  # only failures are counted
             status, warn = "Too many sign-on attempts from your connection. Please wait and try later.", True
             await asyncio.sleep(2)
             attempts += 1
@@ -132,6 +132,7 @@ async def sign_on(s: Session) -> Member | None:
         await s.present(draw_wait().canvas)
         res = await app.accounts.authenticate(mid, pw, ip=ip, protocol=s.term.protocol)
         if res.member is None:
+            app.login_limiter.allow(ip)  # record the failure against this address
             attempts += 1
             status, warn = res.message, True
             await asyncio.sleep(min(3, attempts))  # slow down guessing

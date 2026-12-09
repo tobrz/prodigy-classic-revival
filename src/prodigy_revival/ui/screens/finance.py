@@ -23,6 +23,7 @@ from ..kit import (
     note,
     pager,
     push,
+    read_menu_key,
 )
 from ..session import Session
 from .common import age, parse_iso
@@ -97,7 +98,7 @@ class FinanceMenu(Screen):
                 note(f, self.st.message, warn=True)
                 self.st.message = ""
             await s.present(f.canvas)
-            k = await s.read_key(120)
+            k = await read_menu_key(s, self.st, 120)
             if k is None or k.name in ("notify", "resize"):
                 continue
             r = menu_key(k, items, self.st, per)
@@ -292,7 +293,7 @@ class Calculators(Screen):
             f = new_frame(s, self.title, jump=self.jump, prompt="Choose a calculator")
             per = draw_menu(f, items, self.st, y=1)
             await s.present(f.canvas)
-            k = await s.read_key(120)
+            k = await read_menu_key(s, self.st, 120)
             if k is None or k.name in ("notify", "resize"):
                 continue
             r = menu_key(k, items, self.st, per)

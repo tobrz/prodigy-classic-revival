@@ -18,6 +18,7 @@ from ..kit import (
     new_frame,
     note,
     push,
+    read_menu_key,
 )
 from ..session import Session
 from .common import age, historical_items, member_location
@@ -122,7 +123,7 @@ class Highlights(Screen):
                 note(f, self.st.message, warn=True)
                 self.st.message = ""
             await s.present(f.canvas)
-            k = await s.read_key(60)
+            k = await read_menu_key(s, self.st, 60)
             if k is None or k.name in ("notify", "resize"):
                 if k is not None and k.name == "notify":
                     s.pop_notices("mail")

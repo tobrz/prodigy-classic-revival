@@ -87,13 +87,14 @@ class SportsService:
         today = today or date.today()
 
         async def fetch() -> dict[str, Any]:
-            days: dict[str, list[dict[str, Any]]] = {}
+            days: dict[str, list[dict[str, Any]] | None] = {}
             errors = 0
             for d in (today - timedelta(days=1), today, today + timedelta(days=1)):
                 try:
                     r = await self.http.get(self._v1("eventsday.php"), params={"d": d.isoformat(), "l": lid}, retries=1)
                     days[d.isoformat()] = [normalise_event(e) for e in (r.json().get("events") or [])]
                 except (ProviderError, ValueError):
+                    days[d.isoformat()] = None  # unknown - never shown as "no games"
                     errors += 1
             live: list[dict[str, Any]] = []
             if self.premium:

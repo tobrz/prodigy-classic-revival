@@ -102,8 +102,9 @@ def new_frame(s: Session, title: str, *, ad: bool = True, prompt: str = "", jump
     now = s.now()
     stamp = now.strftime("%a %b %d %Y").upper() if s.mode == "historical" else now.strftime("%a %b %d %I:%M%p").upper()
     if s.unread_mail and s.member and not s.is_guest:
-        c.text(68, 0, " NEW MAIL ", YELLOW, RED, blink=True)
-        c.text(59, 0, stamp[:9], BLACK, CYAN)
+        c.text(69, 0, " NEW MAIL ", YELLOW, RED, blink=True)
+        short = now.strftime("%I:%M%p") if s.mode != "historical" else now.strftime("%Y")
+        c.text(68 - len(short), 0, short, BLACK, CYAN)
     else:
         c.text(79 - len(stamp), 0, stamp, BLACK, CYAN)
     if s.mode == "historical":
@@ -218,7 +219,17 @@ def draw_menu(f: Frame, items: Sequence[MenuItem], st: MenuState, *, y: int = 1,
             f.canvas.text(xx + width - len(d) - 1, yy, d, LIGHTCYAN if not sel else BLUE, BODY_BG if not sel else YELLOW)
     if pages > 1:
         f.canvas.text(x + width - 16, f.top + f.rows - 1, f"PAGE {st.page + 1} OF {pages}".rjust(15), LIGHTCYAN, BODY_BG)
+    if st.typed:
+        f.canvas.text(0, f.prompt_row, f" Your choice: {st.typed}_  (ENTER to confirm)".ljust(62), WHITE, BODY_BG)
     return per_page
+
+
+async def read_menu_key(s: Session, st: MenuState, timeout: float | None = None) -> Key | None:
+    """Read a key for a menu. A pending number is committed after a short pause."""
+    k = await s.read_key(1.2 if st.typed else timeout)
+    if k is None and st.typed:
+        return Key("enter")
+    return k
 
 
 def menu_key(k: Key, items: Sequence[MenuItem], st: MenuState, per_page: int) -> MenuItem | str | None:

@@ -133,12 +133,6 @@ class Server:
         st = self.app.settings
         outer = self
 
-        class _Server(asyncssh.SSHServer):
-            def begin_auth(self, username: str) -> bool:
-                # The service has its own sign-on screen (member ID + password), shown inside
-                # the encrypted channel, exactly as over Telnet. No SSH-level credentials.
-                return False
-
         class _Session(asyncssh.SSHServerSession):
             def __init__(self) -> None:
                 self.term: QueueTerminal | None = None
@@ -184,9 +178,18 @@ class Server:
                 if self.term:
                     self.term.eof()
 
+        class _Server(asyncssh.SSHServer):
+            def begin_auth(self, username: str) -> bool:
+                # The service has its own sign-on screen (member ID + password), shown inside
+                # the encrypted channel, exactly as over Telnet. No SSH-level credentials.
+                return False
+
+            def session_requested(self) -> asyncssh.SSHServerSession:
+                return _Session()
+
         srv = await asyncssh.create_server(
             _Server, st.bind_host, st.ssh_port, server_host_keys=[self.host_key()],
-            session_factory=_Session, encoding=None, line_editor=False, allow_scp=False,
+            encoding=None, line_editor=False, allow_scp=False,
             agent_forwarding=False, x11_forwarding=False, keepalive_interval=60,
             server_version="ProdigyClassicRevival",
         )

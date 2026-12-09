@@ -23,6 +23,7 @@ from ..kit import (
     note,
     pager,
     push,
+    read_menu_key,
 )
 from ..session import Session
 from .common import fmt_time
@@ -68,7 +69,7 @@ class Directory(Screen):
                 note(f, self.st.message, warn=True)
                 self.st.message = ""
             await s.present(f.canvas)
-            k = await s.read_key(120)
+            k = await read_menu_key(s, self.st, 120)
             if k is None or k.name in ("notify", "resize"):
                 continue
             r = menu_key(k, items, self.st, per)
@@ -105,7 +106,7 @@ class JumpIndex(Screen):
             f.canvas.text(2, f.top, "A-Z INDEX OF JUMP WORDS  (press J anywhere and type one)", YELLOW, BODY_BG)
             per = draw_menu(f, items, self.st, y=2, two_col=True, width=76, x=3)
             await s.present(f.canvas)
-            k = await s.read_key(120)
+            k = await read_menu_key(s, self.st, 120)
             if k is None or k.name in ("notify", "resize"):
                 continue
             r = menu_key(k, items, self.st, per)
@@ -178,7 +179,7 @@ class MemberDirectory(Screen):
             f.canvas.text(2, f.top, f"{len(items)} member(s) found", LIGHTCYAN, BODY_BG)
             per = draw_menu(f, items, self.st, y=2, two_col=True, width=76, x=3)
             await s.present(f.canvas)
-            k = await s.read_key(120)
+            k = await read_menu_key(s, self.st, 120)
             if k is None or k.name in ("notify", "resize"):
                 continue
             r = menu_key(k, items, self.st, per)

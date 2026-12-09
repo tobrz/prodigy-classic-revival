@@ -47,6 +47,9 @@ class HttpClient:
             transport=transport,
         )
         self.min_interval = min_interval
+        self.backoff = 1.0  # seconds; multiplied by 2**attempt between retries
+        # hosts with strict free-tier rate limits get extra spacing between requests
+        self.host_interval = {"www.thesportsdb.com": 2.5, "www.alphavantage.co": 13.0}
         self._host_next: dict[str, float] = {}
         self._host_locks: dict[str, asyncio.Lock] = {}
         self._global = asyncio.Semaphore(6)
@@ -61,7 +64,7 @@ class HttpClient:
                 wait = self._host_next.get(host, 0) - time.monotonic()
                 if wait > 0:
                     await asyncio.sleep(wait)
-                self._host_next[host] = time.monotonic() + self.min_interval
+                self._host_next[host] = time.monotonic() + self.host_interval.get(host, self.min_interval)
             try:
                 async with self._global:
                     resp = await self._client.get(url, params=params, headers=headers)
@@ -78,7 +81,7 @@ class HttpClient:
                 if isinstance(e, ProviderError) and "HTTP 4" in str(e) and "429" not in str(e):
                     break
                 if attempt < retries:
-                    await asyncio.sleep(min(8.0, (2**attempt) + random.random()))
+                    await asyncio.sleep(min(8.0, self.backoff * ((2**attempt) + random.random())))
         raise ProviderError(str(last_exc) or last_exc.__class__.__name__) from last_exc
 
     async def aclose(self) -> None:

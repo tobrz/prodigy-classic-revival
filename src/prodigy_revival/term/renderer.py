@@ -55,6 +55,10 @@ def encode_text(s: str, charset: str) -> bytes:
     return to_ascii(s).encode("ascii", "replace")
 
 
+# Canvas colors use IBM PC/CGA numbering (1 = blue, 4 = red); ANSI SGR uses 1 = red, 4 = blue.
+PC_TO_ANSI = (0, 4, 2, 6, 1, 5, 3, 7)
+
+
 def sgr(attr: Attr, color: bool = True) -> str:
     if not color:
         return "\x1b[0;5m" if attr.blink else "\x1b[0m"
@@ -63,8 +67,8 @@ def sgr(attr: Attr, color: bool = True) -> str:
         parts.append("1")
     if attr.blink:
         parts.append("5")
-    parts.append(str(30 + (attr.fg & 7)))
-    parts.append(str(40 + (attr.bg & 7)))
+    parts.append(str(30 + PC_TO_ANSI[attr.fg & 7]))
+    parts.append(str(40 + PC_TO_ANSI[attr.bg & 7]))
     return "\x1b[" + ";".join(parts) + "m"
 
 
