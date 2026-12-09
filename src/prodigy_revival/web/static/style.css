@@ -1,0 +1,165 @@
+/* Prodigy Classic Revival - graphical client.
+   A fixed 640x480 logical screen (4:3, after the NAPLPS unit screen) using only the 16 EGA colors,
+   scaled by whole numbers on desktop so pixels stay crisp. */
+
+:root {
+  --black: #000000; --blue: #0000aa; --green: #00aa00; --cyan: #00aaaa; --red: #aa0000; --magenta: #aa00aa;
+  --brown: #aa5500; --lgray: #aaaaaa; --dgray: #555555; --lblue: #5555ff; --lgreen: #55ff55; --lcyan: #55ffff;
+  --lred: #ff5555; --lmagenta: #ff55ff; --yellow: #ffff55; --white: #ffffff;
+  --font: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif;
+  --mono: "Courier New", Courier, "Liberation Mono", monospace;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #101010; }
+body { display: flex; align-items: center; justify-content: center; overflow: hidden;
+       font-family: var(--font); -webkit-font-smoothing: none; font-smooth: never; text-rendering: optimizeSpeed; }
+#stage { position: relative; }
+#frame { padding: 0; background: #000; }
+#screen { position: relative; width: 640px; height: 480px; overflow: hidden; background: var(--blue); color: var(--white);
+          transform-origin: 0 0; font-size: 15px; line-height: 18px; user-select: none; }
+.px { image-rendering: pixelated; image-rendering: crisp-edges; display: block; }
+.noscript { padding: 40px; color: var(--white); }
+
+/* ---- page chrome ----------------------------------------------------------------------------- */
+.header { position: absolute; left: 0; top: 0; width: 640px; height: 28px; background: var(--cyan);
+          border-bottom: 2px solid var(--black); display: flex; align-items: center; padding: 0 8px; gap: 10px; }
+.header .svc { color: var(--blue); font-weight: 900; font-size: 13px; letter-spacing: 1px; white-space: nowrap; }
+.header .title { flex: 1; text-align: center; color: var(--yellow); background: var(--blue); font-weight: 900;
+                 font-size: 15px; letter-spacing: 1px; padding: 2px 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.header .clock { color: var(--black); font-weight: 700; font-size: 13px; white-space: nowrap; }
+.mailflag { display: none; align-items: center; gap: 4px; background: var(--red); color: var(--yellow); font-weight: 900;
+            font-size: 12px; padding: 1px 5px; border: 1px solid var(--black); cursor: pointer; }
+.mailflag.on { display: flex; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { visibility: hidden; } }
+
+.body { position: absolute; left: 0; top: 30px; width: 640px; height: 330px; overflow: hidden; padding: 10px 14px; }
+.body.noad { height: 400px; }
+.adband { position: absolute; left: 0; top: 360px; width: 640px; height: 70px; border-top: 2px solid var(--black);
+          display: flex; align-items: stretch; cursor: pointer; }
+.adband .art { width: 96px; height: 56px; margin: 6px 8px; border: 1px solid var(--black); }
+.adband .copy { flex: 1; padding: 6px 4px; overflow: hidden; }
+.adband .head { font-weight: 900; font-size: 16px; line-height: 19px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.adband .tag { font-size: 13px; line-height: 16px; margin-top: 2px; max-height: 32px; overflow: hidden; }
+.adband .sponsor { font-size: 10px; letter-spacing: 1px; opacity: .9; text-transform: uppercase; margin-top: 2px; }
+.adband .look { align-self: center; margin-right: 10px; }
+
+.cmdbar { position: absolute; left: 0; top: 430px; width: 640px; height: 50px; background: var(--lgray);
+          border-top: 2px solid var(--white); display: flex; flex-direction: column; }
+.cmdbar .prompt { height: 18px; background: var(--blue); color: var(--white); font-size: 12px; line-height: 18px; padding: 0 8px;
+                  display: flex; justify-content: space-between; white-space: nowrap; overflow: hidden; }
+.cmdbar .prompt .jw { color: var(--yellow); font-weight: 700; }
+.cmdbar .btns { flex: 1; display: flex; align-items: center; justify-content: space-between; padding: 2px 6px; }
+
+/* ---- controls -------------------------------------------------------------------------------- */
+.btn { font-family: var(--font); font-weight: 900; font-size: 13px; letter-spacing: 1px; color: var(--black);
+       background: var(--lgray); border: 2px solid; border-color: var(--white) var(--dgray) var(--dgray) var(--white);
+       padding: 2px 9px; min-width: 64px; cursor: pointer; border-radius: 0; line-height: 18px; }
+.btn:active, .btn.down { border-color: var(--dgray) var(--white) var(--white) var(--dgray); }
+.btn:focus-visible { outline: 2px dashed var(--blue); outline-offset: 1px; }
+.btn u { text-decoration: none; color: var(--red); }
+.btn.small { min-width: 0; padding: 1px 6px; font-size: 12px; }
+.btn.yellow { background: var(--yellow); }
+.btn.cyan { background: var(--lcyan); }
+.btn[disabled] { color: var(--dgray); cursor: default; }
+
+input.field, textarea.field, select.field {
+  font-family: var(--mono); font-size: 15px; font-weight: 700; color: var(--black); background: var(--white);
+  border: 2px solid; border-color: var(--dgray) var(--white) var(--white) var(--dgray); padding: 2px 4px; border-radius: 0; outline: none; }
+input.field:focus, textarea.field:focus, select.field:focus { background: var(--yellow); }
+textarea.field { resize: none; line-height: 18px; }
+label.lbl { font-weight: 700; color: var(--yellow); display: block; margin: 6px 0 2px; font-size: 14px; }
+
+/* ---- content building blocks ----------------------------------------------------------------- */
+.h1 { font-weight: 900; font-size: 20px; line-height: 24px; color: var(--yellow); margin: 0 0 6px; }
+.h2 { font-weight: 900; font-size: 16px; line-height: 20px; color: var(--lcyan); margin: 4px 0; }
+.small { font-size: 12px; line-height: 15px; }
+.dim { color: var(--lgray); }
+.warn { color: var(--lred); font-weight: 700; }
+.ok { color: var(--lgreen); }
+.yellow { color: var(--yellow); }
+.panel { background: var(--white); color: var(--black); border: 2px solid var(--black); box-shadow: 4px 4px 0 var(--black); padding: 8px 10px; }
+.panel.blue { background: var(--lblue); color: var(--white); }
+.panel.cyan { background: var(--cyan); color: var(--white); }
+.panel.yellow { background: var(--yellow); color: var(--black); }
+.panel .h1, .panel .h2 { color: var(--blue); }
+.panel.blue .h1, .panel.blue .h2, .panel.cyan .h1, .panel.cyan .h2 { color: var(--yellow); }
+.row { display: flex; gap: 10px; align-items: flex-start; }
+.col { display: flex; flex-direction: column; gap: 6px; }
+.grow { flex: 1; min-width: 0; }
+.scroll { overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--lgray) var(--blue); }
+.stripe { height: 6px; background: repeating-linear-gradient(90deg, var(--yellow) 0 12px, var(--red) 12px 24px); margin: 6px 0; }
+
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { display: flex; gap: 8px; align-items: baseline; padding: 2px 4px; cursor: pointer; white-space: nowrap; overflow: hidden; }
+.list li .n { color: var(--yellow); font-weight: 900; min-width: 22px; text-align: right; }
+.list li .lab { font-weight: 900; min-width: 72px; }
+.list li .t { flex: 1; overflow: hidden; text-overflow: ellipsis; }
+.list li .meta { color: var(--lgray); font-size: 12px; }
+.list li.sel, .list li:hover { background: var(--yellow); color: var(--blue); }
+.list li.sel .n, .list li:hover .n, .list li.sel .meta, .list li:hover .meta { color: var(--blue); }
+.list li.unread .t { font-weight: 900; }
+.panel .list li .meta { color: var(--dgray); }
+
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.tile { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 2px; cursor: pointer;
+        background: var(--blue); border: 2px solid; border-color: var(--lblue) var(--black) var(--black) var(--lblue); }
+.tile:hover, .tile.sel { background: var(--lblue); }
+.tile .tl { font-weight: 900; font-size: 13px; letter-spacing: 1px; color: var(--yellow); }
+.tile .td { font-size: 11px; line-height: 13px; color: var(--white); text-align: center; }
+
+.text { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 15px; line-height: 19px; }
+table.grid { border-collapse: collapse; width: 100%; font-size: 13px; }
+table.grid th { text-align: left; color: var(--yellow); border-bottom: 1px solid var(--lgray); font-weight: 900; }
+table.grid td { padding: 1px 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 220px; }
+table.grid td.r, table.grid th.r { text-align: right; }
+.up { color: var(--lgreen); } .down { color: var(--lred); }
+.badge { display: inline-block; font-size: 11px; font-weight: 900; padding: 0 4px; background: var(--red); color: var(--yellow); margin-left: 4px; }
+.badge.gray { background: var(--dgray); color: var(--white); }
+.notice { background: var(--red); color: var(--yellow); font-weight: 900; padding: 2px 6px; }
+
+/* ---- dialogs --------------------------------------------------------------------------------- */
+.dialog-back { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.35); display: flex; align-items: center; justify-content: center; z-index: 20; }
+.dialog { width: 420px; background: var(--lgray); color: var(--black); border: 2px solid var(--black); box-shadow: 6px 6px 0 var(--black); }
+.dialog .dt { background: var(--blue); color: var(--yellow); font-weight: 900; padding: 3px 8px; letter-spacing: 1px; }
+.dialog .db { padding: 10px; font-size: 14px; line-height: 18px; }
+.dialog .db label.lbl { color: var(--blue); }
+.dialog .da { display: flex; gap: 8px; justify-content: flex-end; padding: 0 10px 10px; }
+
+/* ---- sign-on --------------------------------------------------------------------------------- */
+.signon { position: absolute; inset: 0; background: var(--blue); }
+.signon .sky { position: absolute; left: 0; top: 0; width: 640px; height: 210px;
+               background: linear-gradient(var(--black) 0 30%, var(--blue) 30% 100%); }
+.signon .stars i { position: absolute; width: 2px; height: 2px; background: var(--white); }
+.signon .brand { position: absolute; left: 0; top: 52px; width: 640px; text-align: center; }
+.signon .brand .name { font-size: 34px; line-height: 38px; font-weight: 900; color: var(--yellow); letter-spacing: 2px;
+                       text-shadow: 3px 3px 0 var(--red); }
+.signon .brand .desc { color: var(--white); font-size: 14px; margin-top: 4px; }
+.signon .emblem { position: absolute; left: 32px; top: 40px; }
+.signon .form { position: absolute; left: 150px; top: 214px; width: 340px; }
+.signon .foot { position: absolute; left: 0; top: 440px; width: 640px; text-align: center; font-size: 11px; line-height: 14px; color: var(--lgray); padding: 0 20px; }
+.connecting { position: absolute; inset: 0; background: var(--black); color: var(--lgreen); font-family: var(--mono); font-size: 15px;
+              padding: 160px 140px; line-height: 22px; }
+.connecting .bar { margin-top: 12px; height: 14px; border: 2px solid var(--lgray); }
+.connecting .bar i { display: block; height: 100%; background: var(--yellow); width: 0; transition: width .15s steps(4); }
+
+/* ---- weather --------------------------------------------------------------------------------- */
+.wx-now { display: flex; gap: 10px; align-items: center; }
+.wx-temp { font-size: 44px; line-height: 46px; font-weight: 900; color: var(--blue); }
+.forecast { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.fc { background: var(--blue); border: 1px solid var(--lblue); padding: 3px; text-align: center; font-size: 11px; line-height: 13px; }
+.fc canvas { margin: 0 auto; }
+.fc .ft { font-weight: 900; font-size: 14px; color: var(--yellow); }
+.fc.night { background: var(--black); }
+
+/* ---- games ----------------------------------------------------------------------------------- */
+.cards { display: flex; gap: 6px; min-height: 58px; }
+.gallows { font-family: var(--mono); font-size: 16px; line-height: 17px; white-space: pre; color: var(--white); }
+.word { font-family: var(--mono); font-size: 28px; letter-spacing: 6px; font-weight: 900; color: var(--yellow); }
+.keys { display: flex; flex-wrap: wrap; gap: 3px; width: 330px; }
+.keys .btn { min-width: 26px; padding: 1px 4px; }
+.board8 { border: 3px solid var(--brown); cursor: pointer; }
+
+/* ---- mobile: keep the 4:3 screen, scale it to fit ------------------------------------------- */
+@media (max-width: 660px) { body { align-items: flex-start; padding-top: env(safe-area-inset-top); } }
+@media (prefers-reduced-motion: reduce) { .mailflag.on { animation: none; } }

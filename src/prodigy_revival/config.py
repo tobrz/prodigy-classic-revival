@@ -54,6 +54,13 @@ class Settings(BaseSettings):
     default_mode: Literal["live", "historical"] = "live"
     historical_year: int = 1990
 
+    # --- Graphical browser client (the `web` container) ----------------------------------
+    web_port: int = 8023
+    web_cookie_secure: bool = False  # set true when served over HTTPS (reverse proxy)
+    web_trust_proxy: bool = False  # honor X-Forwarded-For / X-Forwarded-Host from your proxy
+    web_session_hours: int = 72  # absolute lifetime of a browser sign-on
+    web_idle_minutes: int = 120  # browser sign-on ends after this much inactivity
+
     # --- Data providers --------------------------------------------------------------------
     http_user_agent: str = "prodigy-classic-revival/0.1 (+https://github.com/tobrz/prodigy-classic-revival)"
     http_timeout: float = 12.0

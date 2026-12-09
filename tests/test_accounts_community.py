@@ -204,7 +204,6 @@ async def test_members_persist_across_app_restart(settings):
 
 async def test_sysop_from_password_file_must_change(tmp_path):
     from conftest import make_settings, offline_transport
-
     from prodigy_revival.app import App
 
     pw = tmp_path / "pw"

@@ -41,6 +41,26 @@ async def _serve(settings: Settings) -> None:
     log.info("stopped")
 
 
+async def _serve_web(settings: Settings) -> None:
+    from .app import App
+    from .web.server import WebServer
+
+    app = App(settings)
+    await app.startup(run_jobs=False)  # the terminal service runs the data refresh jobs
+    app.started_at = time.time()
+    server = WebServer(app)
+    await server.start()
+    stop = asyncio.Event()
+    loop = asyncio.get_running_loop()
+    for sig in (signal.SIGTERM, signal.SIGINT):
+        with contextlib.suppress(NotImplementedError):
+            loop.add_signal_handler(sig, stop.set)
+    log.info("web service ready", extra={"version": __version__, "port": settings.web_port})
+    await stop.wait()
+    await server.stop()
+    await app.shutdown()
+
+
 async def _with_app(settings: Settings, fn):
     from .app import App
 
@@ -70,6 +90,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--version", action="version", version=__version__)
     sub = p.add_subparsers(dest="cmd")
     sub.add_parser("serve", help="run the service (default)")
+    sub.add_parser("serve-web", help="run the graphical browser front end")
     sub.add_parser("migrate", help="apply database migrations")
     cs = sub.add_parser("create-sysop", help="create the administrator account (ADMIN_USERNAME)")
     cs.add_argument("--password-file", help="read the password from a file instead of prompting")
@@ -82,17 +103,21 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("list-members", help="list members")
     bk = sub.add_parser("backup", help="write a consistent snapshot of the database")
     bk.add_argument("dest", nargs="?", default="/backups", help="directory (default /backups)")
-    sub.add_parser("healthcheck", help="exit 0 if the Telnet/SSH port answers")
+    hcp = sub.add_parser("healthcheck", help="exit 0 if the service answers")
+    hcp.add_argument("--web", action="store_true", help="check the browser front end instead")
     args = p.parse_args(argv)
 
     settings = Settings()  # type: ignore[call-arg]
     from .logsetup import setup
 
-    setup(settings.log_level, settings.log_format if args.cmd in (None, "serve") else "text", settings.log_dir)
+    setup(settings.log_level, settings.log_format if args.cmd in (None, "serve", "serve-web") else "text", settings.log_dir)
     cmd = args.cmd or "serve"
 
     if cmd == "serve":
         asyncio.run(_serve(settings))
+        return 0
+    if cmd == "serve-web":
+        asyncio.run(_serve_web(settings))
         return 0
     if cmd == "migrate":
         from .db import Database
@@ -118,6 +143,16 @@ def main(argv: list[str] | None = None) -> int:
             (dest_dir / "ssh_host_ed25519_key").chmod(0o600)
         print(f"Backup written to {dest}")
         return 0
+    if cmd == "healthcheck" and args.web:
+        import urllib.request
+
+        try:
+            with urllib.request.urlopen(f"http://127.0.0.1:{settings.web_port}/healthz", timeout=5) as r:
+                ok = r.status == 200
+        except OSError:
+            ok = False
+        print("healthy" if ok else "unhealthy")
+        return 0 if ok else 1
     if cmd == "healthcheck":
         port = settings.telnet_port if settings.enable_telnet else settings.ssh_port
         try:

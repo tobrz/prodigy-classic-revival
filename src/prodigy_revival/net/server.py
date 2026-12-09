@@ -207,9 +207,29 @@ class Server:
             await self.start_telnet()
         if self.app.settings.enable_ssh:
             await self.start_ssh()
+        self._mail_task = asyncio.create_task(self._watch_mail())
+
+    async def _watch_mail(self, every: float = 15.0) -> None:
+        """Mail can arrive from another process (the browser front end), so signed-on terminal
+        members are checked periodically and their NEW MAIL indicator lit when the count grows."""
+        while not self.closing:
+            await asyncio.sleep(every)
+            for sess in list(self.app.hub.sessions.values()):
+                m = sess.member
+                if m is None or m.member_id == "GUEST":
+                    continue
+                with contextlib.suppress(Exception):
+                    n = await self.app.mail.unread_count(m.id)
+                    if n > sess.unread_mail:
+                        sess.unread_mail = n - 1  # notify() adds the one it announces
+                        sess.notify("mail")
+                    else:
+                        sess.unread_mail = n
 
     async def stop(self, grace: float = 5.0) -> None:
         self.closing = True
+        if getattr(self, "_mail_task", None):
+            self._mail_task.cancel()
         for srv in self._servers:
             srv.close()
         for x in list(self.app.hub.sessions.values()):

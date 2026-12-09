@@ -288,7 +288,7 @@ async def confirmation(s: Session) -> None:
         c.center(11, mail, YELLOW if s.unread_mail else WHITE, BLUE, x=13, w=54)
     mode = "HISTORICAL (simulated 1990)" if s.mode == "historical" else "LIVE (today's information)"
     c.center(13, f"Information mode: {mode}", LIGHTGREEN, BLUE, x=13, w=54)
-    c.center(17, "Loading Today's Highlights...", WHITE, BLUE)
+    c.center(17, "Your front page is ready.", WHITE, BLUE)
     c.fill(0, H - 1, 80, 1, LIGHTGRAY)
     c.text(1, H - 1, "Press any key to continue", BLACK, LIGHTGRAY)
     await s.present(c)
