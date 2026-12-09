@@ -57,7 +57,7 @@ const isMember = () => state.me && !state.me.guest;
 // ---------------------------------------------------------------------------------------------
 // scaling: whole-number scale on desktop for crisp pixels; fit-to-width on small screens
 function fit() {
-  const vw = window.innerWidth, vh = window.innerHeight;
+  const vw = document.documentElement.clientWidth, vh = document.documentElement.clientHeight;
   let s = Math.min(vw / W, vh / H);
   if (s >= 1) s = Math.floor(s); else s = Math.min(vw / W, vh / H);
   const frame = document.getElementById("frame");
@@ -282,8 +282,8 @@ function stars(n = 40) {
 async function signOn() {
   clearTimers(); current = null;
   const cfg = state.cfg;
-  const mid = h("input", { class: "field", id: "mid", autocomplete: "username", maxlength: 12, autocapitalize: "characters", spellcheck: "false", style: { width: "180px", textTransform: "uppercase" }, "aria-label": "Member ID" });
-  const pw = h("input", { class: "field", id: "pw", type: "password", autocomplete: "current-password", maxlength: 72, style: { width: "180px" }, "aria-label": "Password" });
+  const mid = h("input", { class: "field", id: "mid", autocomplete: "username", maxlength: 12, autocapitalize: "characters", spellcheck: "false", style: { width: "100%", textTransform: "uppercase" }, "aria-label": "Member ID" });
+  const pw = h("input", { class: "field", id: "pw", type: "password", autocomplete: "current-password", maxlength: 72, style: { width: "100%" }, "aria-label": "Password" });
   const msg = h("div", { class: "warn small", style: { minHeight: "16px", marginTop: "4px" }, role: "alert" });
   const submit = async (e) => {
     e?.preventDefault();
@@ -294,8 +294,8 @@ async function signOn() {
     } catch (err) { msg.textContent = err.message; pw.value = ""; pw.focus(); }
   };
   const form = h("form", { class: "form panel", onsubmit: submit, "aria-label": "Sign on" },
-    h("div", { class: "row" }, h("div", { class: "col" }, h("label", { class: "lbl", for: "mid", text: "MEMBER ID", style: { color: EGA.blue } }), mid),
-      h("div", { class: "col" }, h("label", { class: "lbl", for: "pw", text: "PASSWORD", style: { color: EGA.blue } }), pw)),
+    h("div", { class: "row" }, h("div", { class: "col", style: { flex: "1", minWidth: "0" } }, h("label", { class: "lbl", for: "mid", text: "MEMBER ID", style: { color: EGA.blue } }), mid),
+      h("div", { class: "col", style: { flex: "1", minWidth: "0" } }, h("label", { class: "lbl", for: "pw", text: "PASSWORD", style: { color: EGA.blue } }), pw)),
     msg,
     h("div", { class: "row", style: { marginTop: "6px", justifyContent: "space-between" } },
       h("button", { class: "btn yellow", type: "submit", text: "SIGN ON" }),
@@ -942,7 +942,7 @@ function mazeUI(body, v, act, finished) {
   const info = h("div", { class: "col small" });
   const msg = h("div", { class: "h2", style: { minHeight: "20px" } });
   body.replaceChildren(h("div", { class: "row" }, h("div", { style: { border: `2px solid ${EGA.lgray}` } }, view), h("div", { class: "col" }, h("div", { class: "h2", text: "THE MIDNIGHT LABYRINTH" }), info, map,
-    h("div", { class: "row" }, h("button", { class: "btn small", type: "button", text: "←", "aria-label": "Turn left", onclick: () => move("left") }), h("button", { class: "btn small", type: "button", text: "↑", "aria-label": "Forward", onclick: () => move("forward") }),
+    h("div", { class: "row", style: { gap: "3px" } }, h("button", { class: "btn small", type: "button", text: "←", "aria-label": "Turn left", onclick: () => move("left") }), h("button", { class: "btn small", type: "button", text: "↑", "aria-label": "Forward", onclick: () => move("forward") }),
       h("button", { class: "btn small", type: "button", text: "↓", "aria-label": "Step back", onclick: () => move("back") }), h("button", { class: "btn small", type: "button", text: "→", "aria-label": "Turn right", onclick: () => move("right") })))), msg);
   setPrompt("Arrow keys or W A S D to move.  Find the golden door on each of five levels.");
   const DX = [0, 1, 0, -1], DY = [-1, 0, 1, 0], NAMES = ["NORTH", "EAST", "SOUTH", "WEST"];

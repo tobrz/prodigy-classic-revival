@@ -15,8 +15,8 @@ html, body { margin: 0; height: 100%; background: #101010; }
 body { display: flex; align-items: center; justify-content: center; overflow: hidden;
        font-family: var(--font); -webkit-font-smoothing: none; font-smooth: never; text-rendering: optimizeSpeed; }
 #stage { position: relative; }
-#frame { padding: 0; background: #000; }
-#screen { position: relative; width: 640px; height: 480px; overflow: hidden; background: var(--blue); color: var(--white);
+#frame { position: relative; overflow: hidden; padding: 0; background: #000; }
+#screen { position: absolute; left: 0; top: 0; width: 640px; height: 480px; overflow: hidden; background: var(--blue); color: var(--white);
           transform-origin: 0 0; font-size: 15px; line-height: 18px; user-select: none; }
 .px { image-rendering: pixelated; image-rendering: crisp-edges; display: block; }
 .noscript { padding: 40px; color: var(--white); }
@@ -59,7 +59,7 @@ body { display: flex; align-items: center; justify-content: center; overflow: hi
 .btn:focus-visible { outline: 2px dashed var(--blue); outline-offset: 1px; }
 .btn u { text-decoration: none; color: var(--red); }
 .btn.small { min-width: 0; padding: 1px 6px; font-size: 12px; }
-.btn.yellow { background: var(--yellow); }
+.btn.yellow { background: var(--yellow); color: var(--black); }
 .btn.cyan { background: var(--lcyan); }
 .btn[disabled] { color: var(--dgray); cursor: default; }
 
@@ -135,7 +135,7 @@ table.grid td.r, table.grid th.r { text-align: right; }
 .signon .brand .name { font-size: 34px; line-height: 38px; font-weight: 900; color: var(--yellow); letter-spacing: 2px;
                        text-shadow: 3px 3px 0 var(--red); }
 .signon .brand .desc { color: var(--white); font-size: 14px; margin-top: 4px; }
-.signon .emblem { position: absolute; left: 32px; top: 40px; }
+.signon .emblem { position: absolute; left: 50%; top: 122px; transform: translateX(-50%); }
 .signon .form { position: absolute; left: 150px; top: 214px; width: 340px; }
 .signon .foot { position: absolute; left: 0; top: 440px; width: 640px; text-align: center; font-size: 11px; line-height: 14px; color: var(--lgray); padding: 0 20px; }
 .connecting { position: absolute; inset: 0; background: var(--black); color: var(--lgreen); font-family: var(--mono); font-size: 15px;
