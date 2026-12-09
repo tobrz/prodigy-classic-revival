@@ -106,7 +106,10 @@ class Server:
 
                 sock.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
         term = TelnetTerminal(reader, writer)
-        await term.negotiate()
+        try:
+            await term.negotiate()
+        except (OSError, asyncio.IncompleteReadError):
+            term.closed = True
         if term.closed:  # hung up during negotiation (e.g. a health-check probe): not a session
             await term.close()
             return
