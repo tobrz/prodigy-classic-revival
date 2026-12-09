@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.7
 # ---- build stage: install pinned, hash-checked dependencies into a virtualenv ----------------
-FROM python:3.12-slim-bookworm AS build
+FROM python:3.13-slim-bookworm AS build
 ENV PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
 WORKDIR /src
 RUN python -m venv /venv
@@ -11,7 +11,7 @@ COPY src ./src
 RUN /venv/bin/pip install --no-deps .
 
 # ---- runtime stage: no compilers, no source tree, non-root ------------------------------------
-FROM python:3.12-slim-bookworm
+FROM python:3.13-slim-bookworm
 ARG VERSION=dev
 LABEL org.opencontainers.image.title="Prodigy Classic Revival" \
       org.opencontainers.image.description="An independent Telnet/SSH homage to the early-1990s Prodigy online service, with live news, weather, sports and markets." \
