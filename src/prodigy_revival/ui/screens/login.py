@@ -28,21 +28,32 @@ def opening(s: Session, status: str = "", warn: bool = False) -> Frame:
     H = s.layout_height
     c = Canvas(80, H)
     c.fill(0, 0, 80, H, BLUE)
-    # skyline of horizontal bands - an original period-style backdrop
-    for i, col in enumerate((CYAN, LIGHTCYAN, CYAN)):
-        c.fill(0, 1 + i, 80, 1, BLUE, col, "▄" if i == 0 else ("█" if i == 1 else "▀"))
-    c.fill(0, 2, 80, 1, CYAN)
+    # night sky with a fixed scatter of stars, then the horizon (original period-style backdrop)
+    c.fill(0, 0, 80, 4, BLACK)
+    seed = 7
+    for _ in range(34):
+        seed = (seed * 9301 + 49297) % 233280
+        x = seed % 80
+        seed = (seed * 9301 + 49297) % 233280
+        c.text(x, seed % 4, "*" if seed % 5 == 0 else ".", WHITE if seed % 3 else LIGHTGRAY, BLACK)
+    c.fill(0, 4, 80, 1, BLUE, CYAN, "▄")
     name = s.app.settings.service_name
-    c.box(4, 4, 72, 5, YELLOW, BLUE, double=True)
-    c.center(5, " ".join(name.upper()) if len(name) <= 34 else name.upper(), YELLOW, BLUE, x=5, w=70)
-    c.center(6, s.app.settings.service_description[:66], WHITE, BLUE, x=5, w=70)
-    c.center(7, "Live news - weather - sports - markets - mail - boards - games", LIGHTCYAN, BLUE, x=5, w=70)
-    # sign-on box
-    c.box(17, 10, 46, 7, BLACK, LIGHTGRAY, title="SIGN ON")
-    c.text(20, 12, "Member ID :", BLUE, LIGHTGRAY)
-    c.text(20, 14, "Password  :", BLUE, LIGHTGRAY)
-    c.text(32, 12, " " * 14, BLACK, WHITE)
-    c.text(32, 14, " " * 14, BLACK, WHITE)
+    c.center(1, f" {' '.join(name.upper()) if len(name) <= 34 else name.upper()} ", YELLOW, BLUE)
+    c.center(2, f" {s.app.settings.service_description[:70]} ", WHITE, BLACK)
+    c.center(6, "Live news - weather - sports - markets - mail - boards - games", LIGHTCYAN, BLUE)
+    # original emblem: a period terminal with a lit screen
+    for i, (row, fg) in enumerate(((" ▄▄▄▄▄▄▄▄ ", LIGHTGRAY), (" █      █ ", LIGHTGRAY), (" █      █ ", LIGHTGRAY),
+                                   (" ▀▀▀██▀▀▀ ", LIGHTGRAY), ("  ▀▀▀▀▀▀  ", LIGHTGRAY))):
+        c.text(5, 9 + i, row, fg, BLUE)
+    c.text(7, 10, "≡≡≡≡", YELLOW, BLUE)
+    c.text(7, 11, "──  ", LIGHTCYAN, BLUE)
+    # sign-on box with a drop shadow
+    c.fill(19, 11, 46, 7, BLACK)
+    c.box(18, 10, 46, 7, BLACK, LIGHTGRAY, title="SIGN ON")
+    c.text(21, 12, "Member ID :", BLUE, LIGHTGRAY)
+    c.text(21, 14, "Password  :", BLUE, LIGHTGRAY)
+    c.text(33, 12, " " * 14, BLACK, YELLOW)
+    c.text(33, 14, " " * 14, BLACK, WHITE)
     tips = []
     if s.app.settings.enable_registration:
         tips.append("NEW = become a member")

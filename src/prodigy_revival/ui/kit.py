@@ -24,6 +24,7 @@ from ..term.canvas import (
     GREEN,
     LIGHTCYAN,
     LIGHTGRAY,
+    LIGHTGREEN,
     MAGENTA,
     RED,
     WHITE,
@@ -97,8 +98,9 @@ def new_frame(s: Session, title: str, *, ad: bool = True, prompt: str = "", jump
     c.fill(0, 0, 80, H, BODY_BG)
     # header bar
     c.fill(0, 0, 80, 1, CYAN)
-    c.text(1, 0, s.app.settings.service_name[:28], WHITE, CYAN)
-    c.center(0, title[:30], YELLOW, CYAN, x=29, w=30)
+    c.text(1, 0, s.app.settings.service_name[:26], BLUE, CYAN)
+    c.fill(28, 0, 32, 1, BLUE)
+    c.center(0, title[:30], YELLOW, BLUE, x=29, w=30)
     now = s.now()
     stamp = now.strftime("%a %b %d %Y").upper() if s.mode == "historical" else now.strftime("%a %b %d %I:%M%p").upper()
     if s.unread_mail and s.member and not s.is_guest:
@@ -130,14 +132,35 @@ def new_frame(s: Session, title: str, *, ad: bool = True, prompt: str = "", jump
     return Frame(c, top, bottom, H - 2)
 
 
+# Original 7x3 block pictures for the ad band, one per advertising category.
+AD_ART: dict[str, tuple[tuple[str, str, str], int, int]] = {
+    "computers": ((" ▄▄▄▄▄ ", " █▒▒▒█ ", " ▀▀█▀▀ "), LIGHTGRAY, BLACK),
+    "modems": (("  ▄▄▄  ", " █···█ ", " ▀▀▀▀▀ "), LIGHTGRAY, BLACK),
+    "software": ((" ▄▄ ▄▄ ", " █▒ █▒ ", " ▀▀ ▀▀ "), LIGHTCYAN, BLACK),
+    "electronics": ((" ▄▄▄▄▄ ", " █ ◘ █ ", " ▀▀▀▀▀ "), LIGHTGRAY, BLACK),
+    "entertainment": (("  ▄█▄  ", " ▐███▌ ", "  ▀ ▀  "), YELLOW, BLACK),
+    "finance": ((" ▄▄▄▄▄ ", " █ $ █ ", " ▀▀▀▀▀ "), LIGHTGREEN, BLACK),
+    "house": (("  ▄█▄  ", " ▐█▀█▌ ", " ▐█▄█▌ "), WHITE, BLACK),
+    "mailorder": ((" ▄▄▄▄▄ ", " █▀▄▀█ ", " ▀▀▀▀▀ "), WHITE, BLACK),
+    "travel": (("   ▲   ", " ◄═╬═► ", "   ▀   "), WHITE, BLACK),
+}
+
+
 def _draw_ad(s: Session, c: Canvas, y: int) -> None:
     ad = s.ad
     assert ad is not None
     bg, hi, fg = AD_COLORS[ad.id % len(AD_COLORS)]
     c.fill(0, y, 80, 3, bg, fg)
-    c.text(2, y, ad.headline[:66], hi, bg)
-    c.text(2, y + 1, ad.tagline[:66], fg, bg)
-    c.text(2, y + 2, f"ADVERTISEMENT - {ad.advertiser}"[:60], fg if bg != CYAN else BLUE, bg)
+    x = 2
+    art = AD_ART.get(getattr(ad, "category", "") or "")
+    if art is not None:
+        rows, afg, abg = art
+        for i, row in enumerate(rows):
+            c.text(1, y + i, row, afg, abg)
+        x = 10
+    c.text(x, y, ad.headline[: 68 - x], hi, bg)
+    c.text(x, y + 1, ad.tagline[: 68 - x], fg, bg)
+    c.text(x, y + 2, f"ADVERTISEMENT - {ad.advertiser}"[: 60 - x], fg if bg != CYAN else BLUE, bg)
     c.text(70, y + 1, " L=LOOK ", BLACK, LIGHTGRAY)
 
 
