@@ -1,0 +1,67 @@
+[project]
+name = "prodigy-classic-revival"
+version = "0.1.0"
+description = "An independent, open-source, Telnet/SSH homage to the early-1990s Prodigy online service, with live news, weather, sports and markets."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+authors = [{ name = "Prodigy Classic Revival contributors" }]
+classifiers = [
+    "Programming Language :: Python :: 3.12",
+    "Framework :: AsyncIO",
+    "Topic :: Communications :: BBS",
+    "Environment :: Console",
+]
+dependencies = [
+    "sqlalchemy[asyncio]>=2.0.36",
+    "aiosqlite>=0.20",
+    "alembic>=1.14",
+    "argon2-cffi>=23.1",
+    "httpx>=0.28",
+    "feedparser>=6.0.11",
+    "asyncssh>=2.18",
+    "pydantic>=2.9",
+    "pydantic-settings>=2.6",
+    "pyyaml>=6.0.2",
+]
+
+[project.scripts]
+prodigy-revival = "prodigy_revival.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "pytest-asyncio>=0.24",
+    "ruff>=0.8",
+    "pyte>=0.8.2",
+    "pillow>=11.0",
+    "respx>=0.21",
+    "pip-audit>=2.7",
+]
+
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/prodigy_revival"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+markers = ["e2e: end-to-end tests that start a real server on a TCP port"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "ASYNC", "RUF"]
+ignore = ["S101", "S311", "RUF001", "RUF003", "E501", "S608", "ASYNC109", "E731", "RUF005", "RUF012", "RUF007"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S", "ASYNC"]
+"src/prodigy_revival/migrations/*" = ["I", "UP"]

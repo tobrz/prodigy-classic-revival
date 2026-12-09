@@ -1,0 +1,21 @@
+# Default news feeds. Only the headline and the publisher-supplied RSS/Atom summary are shown,
+# always with source attribution and the original article URL. Operators are responsible for
+# confirming that each feed's terms permit their use. Override with NEWS_FEEDS_FILE.
+#
+# category: national | world | business | technology | science | entertainment | sports | local
+feeds:
+  - {name: "NPR National",       category: national,      url: "https://feeds.npr.org/1003/rss.xml"}
+  - {name: "NPR World",          category: world,         url: "https://feeds.npr.org/1004/rss.xml"}
+  - {name: "BBC News World",     category: world,         url: "https://feeds.bbci.co.uk/news/world/rss.xml"}
+  - {name: "NPR Business",       category: business,      url: "https://feeds.npr.org/1006/rss.xml"}
+  - {name: "BBC News Business",  category: business,      url: "https://feeds.bbci.co.uk/news/business/rss.xml"}
+  - {name: "NPR Technology",     category: technology,    url: "https://feeds.npr.org/1019/rss.xml"}
+  - {name: "BBC News Technology", category: technology,   url: "https://feeds.bbci.co.uk/news/technology/rss.xml"}
+  - {name: "NPR Science",        category: science,       url: "https://feeds.npr.org/1007/rss.xml"}
+  - {name: "NASA News Releases", category: science,       url: "https://www.nasa.gov/news-release/feed/"}
+  - {name: "NPR Culture",        category: entertainment, url: "https://feeds.npr.org/1008/rss.xml"}
+  - {name: "BBC Entertainment",  category: entertainment, url: "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml"}
+  - {name: "NPR Sports",         category: sports,        url: "https://feeds.npr.org/1055/rss.xml"}
+  - {name: "BBC Sport",          category: sports,        url: "https://feeds.bbci.co.uk/sport/rss.xml"}
+  # Local news: add your community's feed, e.g.
+  # - {name: "My Local Public Radio", category: local, url: "https://example.org/feed"}

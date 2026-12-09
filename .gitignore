@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+.coverage
+htmlcov/
+
+# Runtime data - never commit
+data/
+logs/
+backups/
+config/*.env
+.env
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite*
+ssh_host_*
+*.pem
+*.key
+secrets/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+*.swp

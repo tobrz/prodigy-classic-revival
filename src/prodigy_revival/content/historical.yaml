@@ -1,0 +1,42 @@
+# HISTORICAL MODE content.
+#
+# "retrospective" items summarise widely documented real events of 1990. They were WRITTEN IN
+# 2026 FOR THIS PROJECT in our own words: they are not archival news copy and are labelled as
+# retrospectives on screen. "fictional" items are invented period-flavoured service material.
+retrospective:
+  - {date: "1990-01-28", category: sports, title: "49ers rout Broncos in Super Bowl XXIV",
+     summary: "San Francisco defeated Denver 55-10 in New Orleans, at the time the largest margin of victory in Super Bowl history."}
+  - {date: "1990-02-11", category: world, title: "Nelson Mandela walks free after 27 years",
+     summary: "South Africa released Nelson Mandela from prison, a turning point on the road toward the end of apartheid."}
+  - {date: "1990-02-14", category: science, title: "Voyager 1 looks homeward",
+     summary: "Before its cameras were switched off, Voyager 1 photographed the planets from beyond Neptune's orbit, including the image of Earth later known as the 'Pale Blue Dot'."}
+  - {date: "1990-03-11", category: world, title: "Lithuania declares independence",
+     summary: "Lithuania's parliament voted to restore the country's independence, the first Soviet republic to do so."}
+  - {date: "1990-04-01", category: national, title: "The nation is counted: 1990 Census Day",
+     summary: "April 1 was Census Day for the 21st United States decennial census."}
+  - {date: "1990-04-24", category: science, title: "Hubble Space Telescope launched",
+     summary: "Space Shuttle Discovery carried the Hubble Space Telescope into orbit on mission STS-31; it was deployed the following day."}
+  - {date: "1990-05-22", category: technology, title: "Windows 3.0 arrives for PCs",
+     summary: "Microsoft released Windows 3.0, a graphical environment for IBM-compatible personal computers that became a major commercial success."}
+  - {date: "1990-07-08", category: sports, title: "West Germany wins the World Cup",
+     summary: "West Germany beat Argentina 1-0 in the final in Rome to win the 1990 FIFA World Cup."}
+  - {date: "1990-07-26", category: national, title: "Americans with Disabilities Act signed",
+     summary: "President George H. W. Bush signed the ADA into law, prohibiting discrimination based on disability."}
+  - {date: "1990-08-02", category: world, title: "Iraq invades Kuwait",
+     summary: "Iraqi forces invaded and occupied Kuwait, prompting United Nations sanctions and a large international military buildup in the Gulf."}
+  - {date: "1990-09-06", category: technology, title: "A national online service for the home",
+     summary: "The Prodigy service, a venture of IBM and Sears, expanded to nationwide availability, according to published histories of the service."}
+  - {date: "1990-10-03", category: world, title: "Germany is reunified",
+     summary: "The German Democratic Republic joined the Federal Republic of Germany, ending more than four decades of division."}
+  - {date: "1990-10-20", category: sports, title: "Reds sweep the A's in the World Series",
+     summary: "The Cincinnati Reds won the 1990 World Series in four straight games over the Oakland Athletics."}
+  - {date: "1990-11-12", category: technology, title: "A proposal for a 'WorldWideWeb'",
+     summary: "At CERN, Tim Berners-Lee and Robert Cailliau formalised a proposal for a hypertext project that became the World Wide Web."}
+
+fictional_announcements:
+  - {title: "NEW: 2400 BPS ACCESS NUMBERS",
+     body: "Faster local access numbers are being added in many areas. (Fictional period announcement.)"}
+  - {title: "HOLIDAY GIFT CENTER NOW OPEN",
+     body: "Browse gift ideas in the SHOPPING area - JUMP: SHOP. (Fictional period announcement; shopping here is a simulation.)"}
+  - {title: "SCHEDULED MAINTENANCE SUNDAY 2-6 AM",
+     body: "Some services may be unavailable during weekly maintenance. (Fictional period announcement.)"}

@@ -1,0 +1,121 @@
+# Original trivia questions and word lists written for this project.
+# Trivia format: q = question, a = list of 4 choices, c = index of the correct choice (0-3).
+trivia:
+  - {q: "How many bits are in one byte?", a: ["4", "8", "16", "32"], c: 1}
+  - {q: "What does the 'M' in 'modem' stand for?", a: ["Memory", "Modulator", "Monitor", "Micro"], c: 1}
+  - {q: "Which planet is closest to the Sun?", a: ["Venus", "Mars", "Mercury", "Earth"], c: 2}
+  - {q: "What is the chemical symbol for gold?", a: ["Go", "Gd", "Ag", "Au"], c: 3}
+  - {q: "How many players from one team are on the field in American football?", a: ["9", "10", "11", "12"], c: 2}
+  - {q: "What is the largest ocean on Earth?", a: ["Atlantic", "Indian", "Arctic", "Pacific"], c: 3}
+  - {q: "Which number system uses only the digits 0 and 1?", a: ["Decimal", "Binary", "Octal", "Hexadecimal"], c: 1}
+  - {q: "What does 'CPU' stand for?", a: ["Central Processing Unit", "Computer Power Unit", "Core Program Utility", "Central Print Unit"], c: 0}
+  - {q: "In what year did the Hubble Space Telescope launch?", a: ["1986", "1988", "1990", "1993"], c: 2}
+  - {q: "How many sides does a hexagon have?", a: ["5", "6", "7", "8"], c: 1}
+  - {q: "What gas do plants absorb from the air for photosynthesis?", a: ["Oxygen", "Nitrogen", "Carbon dioxide", "Helium"], c: 2}
+  - {q: "Which amateur radio prefix letters are assigned to the United States?", a: ["G, M", "K, N, W, A", "VE, VA", "JA, JH"], c: 1}
+  - {q: "What is 12 x 12?", a: ["124", "132", "144", "156"], c: 2}
+  - {q: "Which instrument has 88 keys in its standard form?", a: ["Organ", "Piano", "Accordion", "Harpsichord"], c: 1}
+  - {q: "What is the capital of Canada?", a: ["Toronto", "Vancouver", "Montreal", "Ottawa"], c: 3}
+  - {q: "What does 'RAM' stand for?", a: ["Read Access Memory", "Random Access Memory", "Rapid Action Module", "Run And Monitor"], c: 1}
+  - {q: "How many minutes are in a full day?", a: ["1,240", "1,440", "1,640", "2,400"], c: 1}
+  - {q: "Which is the longest river in South America?", a: ["Orinoco", "Parana", "Amazon", "Magdalena"], c: 2}
+  - {q: "What unit measures electrical resistance?", a: ["Volt", "Ampere", "Watt", "Ohm"], c: 3}
+  - {q: "Which baud rate is twice as fast as 1200?", a: ["1800", "2400", "4800", "9600"], c: 1}
+  - {q: "Which is the smallest prime number?", a: ["0", "1", "2", "3"], c: 2}
+  - {q: "What is frozen water called?", a: ["Steam", "Ice", "Dew", "Fog"], c: 1}
+  - {q: "How many strings does a standard guitar have?", a: ["4", "5", "6", "7"], c: 2}
+  - {q: "Which continent is the Sahara Desert on?", a: ["Asia", "Africa", "Australia", "South America"], c: 1}
+  - {q: "In computing, what does 'DOS' stand for?", a: ["Disk Operating System", "Data Output Service", "Digital Office Suite", "Direct Operating Switch"], c: 0}
+  - {q: "How many degrees are in a right angle?", a: ["45", "90", "180", "360"], c: 1}
+  - {q: "What is the hardest natural substance?", a: ["Quartz", "Granite", "Diamond", "Iron"], c: 2}
+  - {q: "Which planet is known for its prominent ring system?", a: ["Mars", "Jupiter", "Saturn", "Mercury"], c: 2}
+  - {q: "How many cards are in a standard deck, without jokers?", a: ["48", "50", "52", "54"], c: 2}
+  - {q: "What is the boiling point of water at sea level in Fahrenheit?", a: ["100", "180", "212", "232"], c: 2}
+  - {q: "Which key is commonly used to cancel or go back in many programs?", a: ["Tab", "Escape", "Shift", "Alt"], c: 1}
+  - {q: "What do you call a word that reads the same backward and forward?", a: ["Anagram", "Palindrome", "Acronym", "Homonym"], c: 1}
+  - {q: "How many players are on a basketball court for one team?", a: ["4", "5", "6", "7"], c: 1}
+  - {q: "What is the main ingredient in guacamole?", a: ["Tomato", "Avocado", "Pepper", "Onion"], c: 1}
+  - {q: "Which organ pumps blood through the body?", a: ["Lungs", "Liver", "Heart", "Kidney"], c: 2}
+  - {q: "In hexadecimal, what decimal value does 'F' represent?", a: ["12", "14", "15", "16"], c: 2}
+  - {q: "What is the largest planet in our solar system?", a: ["Saturn", "Neptune", "Earth", "Jupiter"], c: 3}
+  - {q: "In Morse code, what letter is a single dot?", a: ["E", "T", "I", "A"], c: 0}
+  - {q: "Which US state is nicknamed 'America's Dairyland'?", a: ["Vermont", "Wisconsin", "Minnesota", "Iowa"], c: 1}
+  - {q: "How many continents are there by the most common count?", a: ["5", "6", "7", "8"], c: 2}
+  - {q: "What does a thermometer measure?", a: ["Pressure", "Humidity", "Temperature", "Wind"], c: 2}
+  - {q: "How many innings are in a regulation major league baseball game?", a: ["7", "8", "9", "10"], c: 2}
+  - {q: "Which color is made by mixing blue and yellow paint?", a: ["Purple", "Green", "Orange", "Brown"], c: 1}
+  - {q: "What is the square root of 81?", a: ["7", "8", "9", "11"], c: 2}
+  - {q: "Which device converts AC power to DC power?", a: ["Transformer", "Rectifier", "Capacitor", "Antenna"], c: 1}
+  - {q: "What is the name of Earth's natural satellite?", a: ["Titan", "The Moon", "Phobos", "Europa"], c: 1}
+  - {q: "Which metal is liquid at room temperature?", a: ["Lead", "Tin", "Mercury", "Zinc"], c: 2}
+  - {q: "How many bytes are in a kilobyte, traditionally?", a: ["1,000", "1,024", "1,048", "512"], c: 1}
+  - {q: "What do bees make?", a: ["Silk", "Wax only", "Honey", "Pollen"], c: 2}
+  - {q: "Which piece in chess can only move diagonally?", a: ["Rook", "Knight", "Bishop", "King"], c: 2}
+  - {q: "What is the freezing point of water in Celsius?", a: ["-10", "0", "10", "32"], c: 1}
+  - {q: "How many hours are in a week?", a: ["148", "158", "168", "178"], c: 2}
+  - {q: "Which wave band do AM broadcast stations use in North America?", a: ["Long wave", "Medium wave", "VHF", "UHF"], c: 1}
+  - {q: "What is the most abundant gas in Earth's atmosphere?", a: ["Oxygen", "Nitrogen", "Argon", "Carbon dioxide"], c: 1}
+  - {q: "Which ancient wonder stood in Egypt and still survives?", a: ["Colossus of Rhodes", "Great Pyramid of Giza", "Hanging Gardens", "Lighthouse of Alexandria"], c: 1}
+  - {q: "In checkers, what is a piece called after reaching the far row?", a: ["Queen", "Bishop", "King", "Captain"], c: 2}
+  - {q: "Which ASCII code number is the capital letter 'A'?", a: ["48", "65", "97", "101"], c: 1}
+  - {q: "How many legs does a spider have?", a: ["6", "8", "10", "12"], c: 1}
+  - {q: "Which unit is used to measure the frequency of a radio signal?", a: ["Hertz", "Decibel", "Joule", "Newton"], c: 0}
+  - {q: "What is 15% of 200?", a: ["15", "20", "30", "45"], c: 2}
+
+words:
+  - ANTENNA
+  - BULLETIN
+  - CALCULATOR
+  - CASSETTE
+  - COMPUTER
+  - DATABASE
+  - DISKETTE
+  - ELECTRONIC
+  - ENCYCLOPEDIA
+  - FORECAST
+  - FREQUENCY
+  - HEADLINE
+  - JOYSTICK
+  - KEYBOARD
+  - LABYRINTH
+  - MAILBOX
+  - MEMORY
+  - MICROCHIP
+  - MODEM
+  - MONITOR
+  - NEWSPAPER
+  - OPERATOR
+  - PASSWORD
+  - PRINTER
+  - PROGRAM
+  - QUOTATION
+  - SATELLITE
+  - SCOREBOARD
+  - SOFTWARE
+  - SPREADSHEET
+  - TELEPHONE
+  - TELESCOPE
+  - TERMINAL
+  - THUNDERSTORM
+  - TRANSISTOR
+  - VOLCANO
+  - WEATHER
+  - WORKSTATION
+  - ASTRONAUT
+  - BASEBALL
+  - CHAMPION
+  - DINOSAUR
+  - ELEPHANT
+  - GALAXY
+  - HURRICANE
+  - MAGAZINE
+  - MOUNTAIN
+  - ORCHESTRA
+  - PENGUIN
+  - QUARTERBACK
+  - SNOWFLAKE
+  - SUNFLOWER
+  - TELEVISION
+  - UNIVERSE
+  - VACATION
+  - WATERFALL

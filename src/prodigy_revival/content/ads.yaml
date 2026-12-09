@@ -1,0 +1,176 @@
+# Period-inspired advertisements. Every advertiser, product and price here is FICTIONAL and
+# written for this project. Selecting an ad (LOOK) opens its information page. Manage ads
+# from the SysOp menu; nothing about who looks at an ad is recorded beyond a total count.
+ads:
+  - advertiser: "Meridian Systems"
+    category: computers
+    headline: "MERIDIAN 386SX/16 - DESKTOP POWER FOR HOME AND OFFICE"
+    tagline: "2MB RAM, 40MB hard drive, VGA color. From $1,899. LOOK for details"
+    body: |
+      MERIDIAN 386SX/16 PERSONAL COMPUTER
+
+      Step up to 32-bit computing without stepping up your budget.
+
+        * 16 MHz 80386SX processor
+        * 2 megabytes of memory, expandable to 16
+        * 40 megabyte hard disk, 1.44MB 3.5" diskette drive
+        * 16-color VGA graphics and 14" color monitor
+        * 101-key enhanced keyboard
+        * One full year of on-site service
+
+      Base system $1,899. With 80MB hard disk, $2,149.
+
+      (This is a fictional product created for Prodigy Classic Revival.
+       No real offer is made.)
+  - advertiser: "SwiftLine Data"
+    category: modems
+    headline: "SWIFTLINE 2400 - TWICE THE SPEED FOR LESS THAN YOU THINK"
+    tagline: "Hayes-compatible internal or external modem, $129. LOOK now"
+    body: |
+      SWIFTLINE 2400 BAUD MODEM
+
+      Spend less time waiting and more time doing. The SwiftLine 2400
+      moves your screens twice as fast as a 1200 baud modem.
+
+        * Industry-standard AT command set
+        * Auto-dial, auto-answer, speaker with volume control
+        * Internal card $129, external with cable $159
+        * Five-year limited warranty
+
+      (Fictional advertisement for Prodigy Classic Revival.)
+  - advertiser: "Pinecone Software"
+    category: software
+    headline: "PINECONE WORDS 3.0 - THE WORD PROCESSOR THAT SPELLS"
+    tagline: "80,000-word speller, thesaurus and mail merge. $89.95. LOOK"
+    body: |
+      PINECONE WORDS 3.0
+
+      Letters, reports and newsletters look their best with Pinecone Words.
+
+        * 80,000-word spelling checker and 200,000-synonym thesaurus
+        * Mail merge for form letters
+        * Prints on dot-matrix, daisy-wheel and laser printers
+        * Runs in 512K on any PC compatible
+
+      $89.95 at fine software stores.
+
+      (Fictional product. Not a real offer.)
+  - advertiser: "Starlite Electronics"
+    category: electronics
+    headline: "STARLITE PORTABLE CD PLAYER - YOUR MUSIC, ANYWHERE"
+    tagline: "Anti-skip, rechargeable batteries, headphones included. $149"
+    body: |
+      STARLITE SP-10 PORTABLE COMPACT DISC PLAYER
+
+      Concert-hall sound that fits in your hand.
+
+        * 16-track random-access programming
+        * Rechargeable battery pack and AC adapter
+        * Lightweight stereo headphones
+        * Car adapter kit available separately
+
+      $149 at participating dealers.
+
+      (Fictional advertisement written for this project.)
+  - advertiser: "Harbor Mail Order"
+    category: mailorder
+    headline: "THE HARBOR CATALOG - 400 PAGES OF IDEAS, DELIVERED"
+    tagline: "Free catalog for members. Home, garden, gifts. LOOK to request"
+    body: |
+      THE HARBOR CATALOG
+
+      Four hundred pages of home goods, garden tools, kitchen helpers and
+      gifts for every occasion.
+
+      Members can browse a selection right now in the SHOPPING area:
+      press J and type SHOP.
+
+      (Harbor Mail Order is fictional. No catalog will be mailed.)
+  - advertiser: "Bluewater Travel"
+    category: travel
+    headline: "WINTER GETAWAYS - 7 NIGHTS IN THE SUN FROM $599"
+    tagline: "Air + hotel packages to the islands. LOOK for this week's specials"
+    body: |
+      BLUEWATER TRAVEL WINTER GETAWAYS
+
+      Leave the snow shovel behind.
+
+        * 7 nights, airfare and beachfront hotel, from $599 per person
+        * Weekend escapes from $249
+        * Ski packages to the Rockies from $449
+
+      Prices are per person, double occupancy, and entirely fictional.
+      (This is a simulated advertisement. No bookings can be made.)
+  - advertiser: "Galaxy Pictures"
+    category: entertainment
+    headline: "NOW PLAYING: 'THE LAST ORBIT' - THE SPACE ADVENTURE OF THE YEAR"
+    tagline: "Critics say: 'A thrill ride!' LOOK for showtimes and reviews"
+    body: |
+      THE LAST ORBIT
+
+      When the station's power fails, six astronauts have 48 hours to
+      bring it home.
+
+      Rated PG-13. Running time 118 minutes.
+
+      "The Last Orbit" is a fictional film invented for this project.
+  - advertiser: "Keystone Learning"
+    category: software
+    headline: "TYPE FASTER IN 10 DAYS - OR YOUR MONEY BACK"
+    tagline: "KeyMaster typing tutor with games and progress charts. $39.95"
+    body: |
+      KEYMASTER TYPING TUTOR
+
+      Lessons that adapt to your weak keys, arcade-style drills and charts
+      that show your progress week by week. For ages 8 to adult.
+
+      $39.95. (Fictional product created for Prodigy Classic Revival.)
+  - advertiser: "Northstar Printers"
+    category: computers
+    headline: "NORTHSTAR NS-24 - LETTER QUALITY AT DOT-MATRIX PRICES"
+    tagline: "24-pin printing, 192 characters per second, $349. LOOK"
+    body: |
+      NORTHSTAR NS-24 PRINTER
+
+        * 24-pin print head for crisp letter-quality output
+        * 192 cps draft, 64 cps letter quality
+        * Push and pull tractor plus single-sheet feeding
+        * Five built-in fonts
+
+      $349. (Fictional product. Not a real offer.)
+  - advertiser: "Service Members' Club"
+    category: house
+    headline: "TELL A FRIEND! INVITE SOMEONE TO JOIN THE SERVICE TODAY"
+    tagline: "Share the fun: mail, boards, games and today's news. LOOK"
+    body: |
+      INVITE A FRIEND
+
+      Know someone who would enjoy the boards, games and news here?
+      Give them this service's address and tell them to type NEW at the
+      sign-on screen to create a membership.
+
+      Then send them a welcome note in the Message Center!
+  - advertiser: "Service Games Desk"
+    category: house
+    headline: "LOST IN THE LABYRINTH? TRY THE MIDNIGHT LABYRINTH TONIGHT"
+    tagline: "Our first-person maze adventure. Press LOOK, or JUMP: MAZE"
+    body: |
+      THE MIDNIGHT LABYRINTH
+
+      Find your way through ever-deeper levels of a shifting maze, seen
+      in glorious first-person ASCII. Your best times go on the high
+      score board for every member to see.
+
+      Press J and type MAZE to begin.
+  - advertiser: "Cardinal Bank (fictional)"
+    category: finance
+    headline: "BANK FROM HOME - CHECK BALANCES ANY HOUR OF THE DAY"
+    tagline: "A fictional bank for a simulated service. LOOK to learn more"
+    body: |
+      HOME BANKING
+
+      Online banking was one of the services that made early networks
+      exciting. This advertisement is a period-style FICTION: Cardinal
+      Bank does not exist and no banking is available here.
+
+      Try the FINANCIAL CALCULATORS instead: JUMP word CALC.

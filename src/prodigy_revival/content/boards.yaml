@@ -1,0 +1,29 @@
+# Default bulletin boards (created on first start; manage them later from the SysOp menu).
+boards:
+  - {slug: general,     name: "General Discussion",  description: "Say hello and talk about anything at all"}
+  - {slug: computers,   name: "Computers",           description: "Hardware, software and getting things to work"}
+  - {slug: vintage,     name: "Vintage Computing",   description: "Restoring, collecting and using classic machines"}
+  - {slug: ibmpc,       name: "IBM PC & Compatibles", description: "XTs, ATs, PS/2s, clones and DOS"}
+  - {slug: apple,       name: "Apple",               description: "Apple II, Macintosh and everything since"}
+  - {slug: commodore,   name: "Commodore",           description: "PET, VIC-20, C64, C128 and Amiga"}
+  - {slug: hamradio,    name: "Amateur Radio",       description: "Licensing, antennas, digital modes and contests"}
+  - {slug: electronics, name: "Electronics",         description: "Circuits, kits, repair and test gear"}
+  - {slug: programming, name: "Programming",         description: "BASIC to Python: code and questions"}
+  - {slug: science,     name: "Science",             description: "Space, physics, biology and the natural world"}
+  - {slug: gaming,      name: "Gaming",              description: "Arcade, console, PC and tabletop games"}
+  - {slug: entertainment, name: "Entertainment",     description: "Movies, music, books and television"}
+  - {slug: events,      name: "Current Events",      description: "Today's news, discussed civilly"}
+  - {slug: buysell,     name: "Buy and Sell",        description: "Member classifieds (no real transactions here)"}
+  - {slug: helpdesk,    name: "Help Desk",           description: "Questions about using this service"}
+welcome:
+  board: helpdesk
+  subject: "Welcome! Read this first"
+  body: |
+    Welcome to the service! This board is the place to ask how anything here works.
+
+    A few tips:
+      * Press J (JUMP) and type a word such as NEWS, WEATHER or MAIL to go straight there.
+      * B goes BACK, M shows the MENU, H shows HELP for the screen you are on.
+      * Be kind. Moderators may remove posts that are abusive or off-topic.
+
+    -- The System Operator

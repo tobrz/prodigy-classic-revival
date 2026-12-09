@@ -1,0 +1,65 @@
+# SHOPPING SIMULATION catalog. Every brand, product and price is FICTIONAL, written for this
+# project in the style of a 1990 mail-order catalog. Orders are simulated: nothing is charged,
+# shipped or stored beyond the member's own order history.
+departments:
+  computers:
+    title: "Computers"
+    items:
+      - {sku: C100, name: "Meridian 286/12 Desktop, 1MB, 40MB HD", price: 1299.00, desc: "A dependable 12 MHz 80286 system with EGA color monitor, 5.25\" and 3.5\" drives and DOS pre-installed."}
+      - {sku: C110, name: "Meridian 386SX/16 Desktop, 2MB, 40MB HD", price: 1899.00, desc: "32-bit power for spreadsheets and desktop publishing. VGA color monitor and 101-key keyboard."}
+      - {sku: C120, name: "Tandem Lite 286 Laptop, 640K, 20MB HD", price: 2495.00, desc: "Only 12 pounds with battery! Backlit supertwist LCD, built-in 2400 baud modem."}
+      - {sku: C130, name: "Orchard 8-Bit Home Computer Starter Set", price: 249.00, desc: "64K home computer with cassette drive, joysticks and two game cartridges. Connects to any TV."}
+      - {sku: C140, name: "Meridian 486/25 Tower, 4MB, 120MB HD", price: 5995.00, desc: "Workstation power for CAD and networks. Eight expansion slots and room for five drives."}
+  electronics:
+    title: "Electronics"
+    items:
+      - {sku: E200, name: "Starlite SP-10 Portable CD Player", price: 149.00, desc: "16-track programming, rechargeable battery pack and lightweight headphones."}
+      - {sku: E210, name: "Clearview 19\" Color TV with Remote", price: 289.00, desc: "Cable-ready 139-channel tuner, on-screen display and sleep timer."}
+      - {sku: E220, name: "Starlite Dual Cassette Boombox", price: 89.95, desc: "AM/FM stereo, high-speed dubbing and five-band graphic equalizer."}
+      - {sku: E230, name: "Clearview 4-Head Hi-Fi VCR", price: 399.00, desc: "Stereo sound, 1-month/8-event timer and freeze-frame that's crystal clear."}
+      - {sku: E240, name: "Pocketpage Alphanumeric Pager", price: 119.00, desc: "Stores 20 messages of up to 80 characters each. Belt clip included. (Service not included.)"}
+  software:
+    title: "Software"
+    items:
+      - {sku: S300, name: "Pinecone Words 3.0 Word Processor", price: 89.95, desc: "Spelling checker, thesaurus and mail merge. Runs in 512K."}
+      - {sku: S310, name: "Ledgerline Spreadsheet", price: 129.00, desc: "256 columns by 8,192 rows, business graphs and macro language."}
+      - {sku: S320, name: "KeyMaster Typing Tutor", price: 39.95, desc: "Adaptive lessons and arcade drills for ages 8 to adult."}
+      - {sku: S330, name: "Starfield Flight Trainer", price: 49.95, desc: "Fly six aircraft over twelve scenery regions in EGA color."}
+      - {sku: S340, name: "HomeFiler Family Database", price: 59.95, desc: "Recipes, addresses, collections and inventories with easy report printing."}
+  books:
+    title: "Books"
+    items:
+      - {sku: B400, name: "Getting Started With Your Modem", price: 16.95, desc: "A friendly guide to baud rates, bulletin boards and online services."}
+      - {sku: B410, name: "BASIC Programming in 30 Days", price: 19.95, desc: "Thirty short lessons that take you from PRINT to arrays and files."}
+      - {sku: B420, name: "The Home Office Handbook", price: 14.95, desc: "Organize your desk, your files and your computer for working at home."}
+      - {sku: B430, name: "Stargazer's Field Guide", price: 12.95, desc: "Star charts for every season and tips for choosing a telescope."}
+      - {sku: B440, name: "Mysteries of the Midnight Labyrinth (hint book)", price: 9.95, desc: "Maps and strategies for the service's maze game. No real spoilers, promise."}
+  music:
+    title: "Music"
+    items:
+      - {sku: M500, name: "The Northern Lights - 'Satellite Summer' (CD)", price: 13.99, desc: "The debut album from a fictional synth-pop trio. Twelve tracks."}
+      - {sku: M510, name: "Great Movie Themes, Vol. 2 (Cassette)", price: 8.99, desc: "Sixteen orchestral themes performed by the (fictional) Riverside Pops."}
+      - {sku: M520, name: "Jazz After Midnight (CD)", price: 14.99, desc: "Late-night piano trio recordings for quiet evenings."}
+      - {sku: M530, name: "Country Roads Collection (Cassette)", price: 7.99, desc: "Fourteen fictional country favorites, digitally remastered."}
+  appliances:
+    title: "Home Appliances"
+    items:
+      - {sku: A600, name: "Kitchenstar 700-Watt Microwave Oven", price: 179.00, desc: "1.0 cubic foot, ten power levels and a turntable for even cooking."}
+      - {sku: A610, name: "Kitchenstar 12-Cup Coffeemaker", price: 34.95, desc: "Auto shut-off, pause-and-serve and a digital clock timer."}
+      - {sku: A620, name: "Dustmaster Upright Vacuum", price: 129.00, desc: "Edge-cleaning brushes and a 5-position height adjustment."}
+      - {sku: A630, name: "Breezeway 3-Speed Window Fan", price: 39.95, desc: "Reversible airflow and an expandable side panel to fit most windows."}
+  toys:
+    title: "Toys"
+    items:
+      - {sku: T700, name: "Rocket Racers Slot Car Set", price: 59.95, desc: "Figure-eight track with lap counter and two speedy cars."}
+      - {sku: T710, name: "Star Builder Construction Kit (650 pieces)", price: 44.95, desc: "Build a space station, a rover and a launch tower."}
+      - {sku: T720, name: "Handheld Electronic Football", price: 24.95, desc: "LED players, sound effects and two skill levels."}
+      - {sku: T730, name: "Mystery Mansion Board Game", price: 19.95, desc: "Find the hidden treasure before your rivals in this family game for 2-6 players."}
+  office:
+    title: "Office Equipment"
+    items:
+      - {sku: O800, name: "Northstar NS-24 24-Pin Printer", price: 349.00, desc: "Letter-quality output at 64 cps; 192 cps draft mode."}
+      - {sku: O810, name: "Faxline Personal Fax Machine", price: 599.00, desc: "Sends a page in 20 seconds. 10-number speed dial and copy feature."}
+      - {sku: O820, name: "Steadyhand Electronic Typewriter", price: 229.00, desc: "Correction memory, automatic centering and a daisy-wheel print element."}
+      - {sku: O830, name: "Box of 10 Double-Density 3.5\" Diskettes", price: 14.95, desc: "Certified 100% error-free. Lifetime guarantee."}
+      - {sku: O840, name: "Surge Protector, 6 Outlets", price: 24.95, desc: "Protect your computer from power spikes. Lighted switch."}
