@@ -1,11 +1,23 @@
 # Architecture
 
-One Python 3.12 asyncio process serves every connection, runs the background jobs, and stores
-everything in one SQLite database. There are no other services to run.
+Two Python 3.12 asyncio processes share one SQLite database and one code base:
+
+- **`app`** (`prodigy-revival serve`): Telnet, SSH and the background data jobs.
+- **`web`** (`prodigy-revival serve-web`): the graphical browser client. It runs no jobs.
+
+Both call the same services, so all three interfaces share accounts, mail, boards, scores,
+preferences and cached provider data. There are no other services to run.
 
 ```
-             Telnet :2323                 SSH :2222
-                  │                           │
+    Browser (HTTPS via your proxy)        Telnet :2323                 SSH :2222
+            │                                  │                           │
+   ┌────────▼─────────┐                        │                           │
+   │ web/server.py    │  JSON API, sessions,   │                           │
+   │ aiohttp :8023    │  CSRF, CSP             │                           │
+   │ web/static/*     │  640x480 EGA client    │                           │
+   │ web/games.py     │  game state per tab    │                           │
+   └────────┬─────────┘                        │                           │
+            │ same services, same DB           │                           │
         ┌─────────▼─────────┐       ┌─────────▼─────────┐
         │ TelnetTerminal    │       │ QueueTerminal     │   net/terminal.py
         │ IAC negotiation   │       │ (asyncssh channel)│   net/server.py
@@ -54,10 +66,32 @@ everything in one SQLite database. There are no other services to run.
 - **`net/server.py`**: the listeners, global and per-IP connection limits, the SSH host key, and
   the per-connection lifecycle (sign-on → navigator → goodbye), with graceful shutdown.
 
-**Toward a graphical client.** Screens produce canvases and consume keys and nothing else. A future
-client, such as a NAPLPS-style vector client, a web client or a native app, can either attach as
-another `Terminal` with a different renderer, or speak to the same services through a new adapter.
-The services layer knows nothing about terminals.
+### Browser client (`web/`)
+
+- **`web/server.py`**: an aiohttp application. Every route is a thin adapter: it checks the
+  session and role, calls the same service the terminal screen calls (`app.accounts`,
+  `app.mail`, `app.boards`, `app.weather` ...), and returns JSON. It contains no business rules of
+  its own. Highlights reuses the terminal's helpers for location, the latest final score and the
+  market line, so both front pages say the same thing.
+- **Sessions** are rows in `web_sessions` (migration 0002), keyed by the SHA-256 of the cookie
+  token. A browser sign-on survives a restart of either container.
+- **`web/games.py`** wraps the terminal game engines (maze generation, checkers move rules and AI,
+  the trivia and word lists, blackjack hand values) in small state machines kept per browser
+  session, for up to an hour of inactivity. Finished games record scores with the same
+  `ScoreService`, so the high-score tables are shared.
+- **`web/static/`** holds the client, which needs no build step: `index.html`, `style.css` (the
+  EGA palette and the fixed 640×480 layout), `art.js` (original pixel art drawn on `<canvas>`:
+  weather icons, section icons, ad pictures, products, cards) and `app.js` (router, screens,
+  command bar, keyboard handling). The screen is scaled by a whole number on desktops for crisp
+  pixels, and fitted to the width on phones.
+- **Cross-process notification.** In-process events (the hub) don't reach the other container, so
+  the terminal server checks signed-on members' unread counts every 15 seconds. Mail sent from the
+  browser then lights NEW MAIL on Telnet and SSH screens. The browser polls `/api/me` every 30
+  seconds for the same reason.
+
+The terminal screens still produce canvases and consume keys and nothing else, so a further client
+(a NAPLPS-style vector client or a native app) can be added the same way: as another adapter over
+the services.
 
 ### UI (`ui/`)
 

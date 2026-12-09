@@ -1,5 +1,6 @@
 # Example: bind mounts instead of named volumes, Telnet only on localhost (e.g. behind a
-# firewall/VPN), SSH public, and a sysop created automatically from a secret file.
+# firewall/VPN), SSH public, the browser client behind an HTTPS reverse proxy on this host,
+# and a sysop created automatically from a secret file.
 #
 #   mkdir -p data logs backups config secrets
 #   sudo chown -R 10001:10001 data logs backups      # the container runs as uid 10001
@@ -48,6 +49,45 @@ services:
         limits:
           cpus: "2.0"
           memory: 1G
+
+  web:
+    image: prodigy-classic-revival:local
+    build: .
+    command: ["serve-web"]
+    restart: unless-stopped
+    init: true
+    depends_on:
+      app:
+        condition: service_healthy
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      WEB_PORT: "8023"
+      DATA_DIR: /data
+      LOG_DIR: /logs
+      SERVICE_NAME: "MY RETRO SERVICE"
+      TIMEZONE: "America/New_York"
+      DEFAULT_LOCATION: "10001"
+      WEB_COOKIE_SECURE: "true"     # served over HTTPS by the proxy (see INSTALL.md)
+      WEB_TRUST_PROXY: "true"       # the proxy sets X-Forwarded-For / X-Forwarded-Host
+    ports:
+      - "127.0.0.1:8023:8023"       # only the reverse proxy on this host connects
+    volumes:
+      - ./data:/data
+      - ./logs:/logs
+      - ./config:/config:ro
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "prodigy-revival", "healthcheck", "--web"]
+      interval: 30s
+      timeout: 8s
+      retries: 3
 
 secrets:
   admin_password:

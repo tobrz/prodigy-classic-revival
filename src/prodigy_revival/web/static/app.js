@@ -680,7 +680,7 @@ async function mailMsg(id) {
       h("tr", {}, h("td", { text: "Date:", style: { fontWeight: 900 } }), h("td", { text: when(m.at) })),
       h("tr", {}, h("td", { text: "Subject:", style: { fontWeight: 900 } }), h("td", { text: m.subject })))),
     h("div", { class: "stripe" }),
-    h("div", { class: "text scroll", text: m.body, style: { height: "180px" } })),
+    h("div", { class: "text scroll", text: m.body, style: { height: "128px" } })),
     h("div", { class: "row", style: { marginTop: "6px" } },
       h("button", { class: "btn", type: "button", text: "REPLY", onclick: () => current.keys.r() }), h("button", { class: "btn", type: "button", text: "FORWARD", onclick: () => current.keys.f() }),
       h("button", { class: "btn", type: "button", text: "DELETE", onclick: () => current.keys.d() })));
@@ -1017,8 +1017,8 @@ function checkersUI(body, v, act, finished) {
     draw();
   });
   body.replaceChildren(h("div", { class: "row" }, cv, h("div", { class: "col grow" }, h("div", { class: "h1", text: "CHECKERS" }), h("div", { class: "small", text: "You are black (gray pieces) and move up the board. Click a piece, then the square to move to. For a multiple jump, click each landing square." }),
-    msg, hist, h("button", { class: "btn", type: "button", text: "RESIGN", onclick: async () => { const r = await act({ action: "resign" }); if (r) { state2 = r; draw(); } } }),
-    h("button", { class: "btn", type: "button", text: "NEW GAME", onclick: () => render(state.route) }),
+    msg, hist, h("button", { class: "btn", type: "button", style: { alignSelf: "flex-start" }, text: "RESIGN", onclick: async () => { const r = await act({ action: "resign" }); if (r) { state2 = r; draw(); } } }),
+    h("button", { class: "btn", type: "button", style: { alignSelf: "flex-start" }, text: "NEW GAME", onclick: () => render(state.route) }),
     h("div", { class: "small dim", text: "Play other members from a Telnet or SSH session (JUMP CHECKERS)." }))));
   draw();
 }

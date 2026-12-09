@@ -59,6 +59,13 @@ Run these inside the container: `docker compose exec app prodigy-revival <comman
 | **Audit log** | The latest administrative and security events |
 | **Service settings** | Default information mode (live/historical), guest access on/off, featured game, message of the day. These take effect immediately and are stored in the database. |
 
+### SysOp functions in the browser
+
+Sysops signed on in the browser can **JUMP: SYSOP** for member management (search, reset
+password, suspend/reactivate, unlock, role), publishing announcements, provider and feed health,
+and the audit log. Board setup, news sources, ads, active sessions, refresh jobs and service
+settings are in the terminal SysOp area. Every action in either place goes to the same audit log.
+
 ## Moderation
 
 Moderators and sysops see extra keys when reading a topic:
@@ -121,6 +128,20 @@ If the snapshot came from an older version, its schema is migrated automatically
 
 Back up on the old server, install on the new one (don't run `create-sysop`), restore, and start.
 Keeping `ssh_host_ed25519_key` means SSH users won't get a "host key changed" warning.
+
+## Containers
+
+| Service | Runs | Health check |
+|---|---|---|
+| `app` | Telnet, SSH, background data jobs, migrations | `prodigy-revival healthcheck` |
+| `web` | Browser client (HTTP on 8023) | `prodigy-revival healthcheck --web` |
+
+Both use the same data volume. Restarting `web` never disconnects Telnet or SSH members:
+
+```sh
+docker compose restart web
+docker compose logs --tail 50 web
+```
 
 ## Logs
 

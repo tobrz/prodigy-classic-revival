@@ -1,6 +1,6 @@
 # Development status
 
-_Last updated: 2026-12-09 · version 0.1.0_
+_Last updated: 2026-12-09 · version 0.2.0_
 
 ## Completed and tested
 
@@ -26,13 +26,17 @@ _Last updated: 2026-12-09 · version 0.1.0_
 | Background scheduler with leader election | Done | unit |
 | Docker image, compose, health check, backup command, migrations | Done | deployed and restarted on a test VM; CI smoke test |
 | Documentation, screenshots | Done | |
-| CI: tests, lint, dependency audit, image build and scan, multi-arch release | Done | |
+| Graphical browser client (sign-on, Highlights, news, weather, sports, markets, mail, boards, shop, all games, ads, member services, sysop basics) | Done | `test_web.py`, screenshot review at desktop and phone sizes |
+| Browser sessions (hashed tokens, CSRF, Origin check, CSP, idle/absolute expiry) | Done | `test_web.py` |
+| Cross-interface sharing: Telnet → browser → SSH → Telnet → browser, browser mail → Telnet NEW MAIL | Done | `test_web.py::test_cross_interface_workflow` |
+| Richer ANSI artwork (sign-on sky and emblem, inset titles, ad pictures) | Done | terminal screenshots |
+| CI: tests, lint, dependency audit, image build and scan, multi-arch release | Written | Not yet run: GitHub Actions is unavailable on the account (billing lock) |
 
-## Test results (local, macOS arm64, Python 3.12)
+## Test results (x86-64 Linux, Python 3.12, in a throwaway container)
 
 ```
-63 passed in ~22 s   (uv run pytest)
-ruff check: clean    pip-audit: no known vulnerabilities    alembic check: no drift
+74 passed in ~2.5 min   (uv run pytest; includes 11 browser tests)
+ruff check: clean
 ```
 
 ## Deployment verification (x86-64 Linux VM, Docker 29)
@@ -43,10 +47,14 @@ ruff check: clean    pip-audit: no known vulnerabilities    alembic check: no dr
 - `docker compose down && docker compose up -d`: members and content preserved.
 - 25 simultaneous remote Telnet sessions browsing five areas each: all succeeded in about 20 s,
   86 MiB RAM, negligible CPU.
+- 0.2.0 upgrade in place: backup taken, image retagged for rollback, migration 0002 applied,
+  existing members kept. `app` and `web` both healthy; a browser sign-on shows live NWS weather,
+  NFL finals, ECB rates and headlines.
 
 ## In progress / remaining
 
-- Nothing blocking a release.
+- Published container images: the release workflow can't run until GitHub Actions is available on
+  the account. Install from source (`docker compose up -d --build`).
 
 ## Known limitations
 
@@ -55,7 +63,11 @@ ruff check: clean    pip-audit: no known vulnerabilities    alembic check: no dr
 - Stock quotes need a free API key; Alpha Vantage's free tier allows only 25 calls a day.
 - Open-Meteo's free API is for non-commercial use.
 - Rate limiters are per process and reset on restart (lockouts persist).
-- Multiplayer is limited to checkers challenges and the shared community features.
+- Multiplayer is limited to checkers challenges (terminal only) and the shared community features.
+- The browser's SysOp area covers members, announcements, health and the audit log; the rest is in
+  the terminal SysOp area.
+- Browser game state is held in the web process's memory, so a restart of `web` ends a game in
+  progress (scores already recorded are kept).
 - SQLite only; several instances can share one database file on one host, but not across a network.
 
 ## Known bugs
@@ -64,7 +76,8 @@ ruff check: clean    pip-audit: no known vulnerabilities    alembic check: no dr
 
 ## Ideas for the future
 
-- A graphical client (web or native) on the same services, closer to the original NAPLPS look.
+- A NAPLPS-style vector renderer for the browser client.
+- Live member-vs-member checkers in the browser.
 - More multiplayer games (live trivia rounds, a shared maze race).
 - Optional PostgreSQL support for large installations.
 - Offline-message ("chat") paging between members online at the same time.

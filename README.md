@@ -1,21 +1,32 @@
 # Prodigy Classic Revival
 
-**Connect with a terminal program in 2026 and get the feel of the Prodigy online service of 1990,
-with today's news, weather, sports and markets.**
+**Sign on from a web browser, an SSH client or a Telnet terminal in 2026 and get the feel of the
+Prodigy online service of 1990, with today's news, weather, sports and markets.**
 
-Prodigy Classic Revival is a self-hosted, multi-user online service that you reach over **Telnet**
-or **SSH**. It reinterprets the look and navigation of the early-1990s Prodigy service in an 80×25
-ANSI text screen: a cyan title bar, blue pages, an advertising panel, and the command bar along the
-bottom (NEXT, BACK, MENU, JUMP, HELP, PATH, LOOK, EXIT). Behind that sits a working community with
-member accounts, private mail, bulletin boards, games, and a shopping simulation. The information is
-live and comes from free, legitimate data sources.
+Prodigy Classic Revival is a self-hosted, multi-user online service with **three ways in**:
+
+| Interface | What you see | Default address |
+|---|---|---|
+| **Web browser** | A graphical 640×480 screen in the 16-color EGA palette, with original pixel art, graphical ads and mouse or keyboard navigation | `http://your-host:8023/` |
+| **SSH** (encrypted) | The 80×25 ANSI screen | `ssh -p 2222 anyname@your-host` |
+| **Telnet** | The same ANSI screen, for BBS clients and vintage machines | `telnet your-host 2323` |
+
+All three run on one backend and one database. A member ID works everywhere. Mail sent from the
+browser lights NEW MAIL on a Telnet screen, a board note posted over SSH appears in the browser, and
+high scores are shared. The look follows the early-1990s Prodigy service: a title bar, blue pages,
+an advertising panel, and the command bar along the bottom (NEXT, BACK, MENU, JUMP, HELP, PATH,
+LOOK, EXIT). Behind it is a working community with member accounts, private mail, bulletin boards,
+games, and a shopping simulation. The information is live and comes from free, legitimate data
+sources.
 
 > **Independent project.** This is a non-commercial community recreation. It is not affiliated with,
 > endorsed by, or sponsored by Prodigy Services Company, IBM, Sears, or any successor or trademark
 > holder. It contains no original Prodigy software, artwork, fonts, or content. See
 > [HISTORICAL_ACCURACY.md](HISTORICAL_ACCURACY.md) and the [legal notes](#legal-and-trademark-notes).
 
-![Today's Highlights](docs/screenshots/02-highlights.png)
+| Browser | Telnet / SSH |
+|---|---|
+| ![Today's Highlights in a browser](docs/screenshots/web/web-02-highlights.png) | ![Today's Highlights in a terminal](docs/screenshots/02-highlights.png) |
 
 ## Contents
 
@@ -36,6 +47,7 @@ live and comes from free, legitimate data sources.
 
 | Area | What works |
 |---|---|
+| **Three interfaces** | Graphical browser client, SSH and Telnet on one shared backend: same accounts, mail, boards, scores, preferences and saved places |
 | **Sign-on** | Opening screen, a Prodigy-style member ID (`ABCD12A`), password, new-member registration, optional guest access, lockout after repeated failures |
 | **Today's Highlights** | The landing page: date, top stories, local weather, a recent final score, currency rates, a featured discussion, the featured game, new-mail notice, announcements, rotating ads; refreshes every minute |
 | **News** | National, World, Business, Technology, Science, Entertainment, Sports and Local desks, fed by configurable RSS/Atom feeds. Deduplicated, cached and attributed, with staleness shown. Only the headline and the summary the feed provides are displayed. |
@@ -55,10 +67,34 @@ live and comes from free, legitimate data sources.
 
 ## Screenshots
 
-These are genuine captures of the running application, produced by
-[`scripts/screenshots.py`](scripts/screenshots.py) through a real Telnet session. Weather, sports and
-currency data were live when captured. The news screens use a sample feed written for this project,
-so the repository does not redistribute other publishers' text.
+These are genuine captures of the running application. Weather, sports and currency data were live
+when captured. The news screens use a sample feed written for this project, so the repository does
+not redistribute other publishers' text. Members, mail and posts are fictional.
+
+### Graphical browser client
+
+Captured by [`scripts/web_screenshots.py`](scripts/web_screenshots.py) in headless Chromium.
+
+| | |
+|---|---|
+| ![Sign-on](docs/screenshots/web/web-01-sign-on.png) | ![Service directory](docs/screenshots/web/web-03-directory.png) |
+| Sign-on | Service directory |
+| ![News](docs/screenshots/web/web-04-news.png) | ![Weather](docs/screenshots/web/web-05-weather.png) |
+| News desk | Weather (National Weather Service) |
+| ![Sports](docs/screenshots/web/web-06-sports.png) | ![Markets](docs/screenshots/web/web-07-markets.png) |
+| Scoreboard | Markets (no stock key configured) |
+| ![Message](docs/screenshots/web/web-09-message.png) | ![Boards](docs/screenshots/web/web-10-boards.png) |
+| Reading mail | Bulletin boards |
+| ![Shopping](docs/screenshots/web/web-11-shopping.png) | ![Games](docs/screenshots/web/web-12-games.png) |
+| Shopping (simulated) | Game room |
+| ![Maze](docs/screenshots/web/web-13-maze.png) | ![Blackjack](docs/screenshots/web/web-14-blackjack.png) |
+| The Midnight Labyrinth | Blackjack |
+| ![Checkers](docs/screenshots/web/web-15-checkers.png) | ![Phone](docs/screenshots/web/web-16-phone.png) |
+| Checkers | On a phone: the 4:3 screen scaled to the width |
+
+### ANSI terminal (Telnet and SSH)
+
+Captured by [`scripts/screenshots.py`](scripts/screenshots.py) through a real Telnet session.
 
 | | |
 |---|---|
@@ -83,11 +119,17 @@ cd prodigy-classic-revival
 cp .env.example .env            # optional: edit the service name, time zone, location, keys
 docker compose up -d --build   # builds the image from source (about a minute), then starts it
 docker compose exec app prodigy-revival create-sysop    # choose the administrator password
-telnet localhost 2323
+telnet localhost 2323           # or: ssh -p 2222 guest@localhost   or open http://localhost:8023/
 ```
 
-That's all. The image is built on your machine from this repository; no registry is needed. Accounts, mail,
-boards and settings live in the `prodigy-data` volume and survive upgrades and restarts.
+That's all. The image is built on your machine from this repository; no registry is needed. Compose
+starts two containers from that image: `app` (Telnet, SSH and the background data jobs) and `web`
+(the browser client). Both use the same `prodigy-data` volume, where accounts, mail, boards and
+settings live and survive upgrades and restarts.
+
+The browser client listens on **127.0.0.1:8023** by default, so only the host itself can reach it.
+Set `WEB_BIND=0.0.0.0` in `.env` to open it to your network. Before you expose it to the Internet,
+put it behind a reverse proxy with HTTPS ([INSTALL.md](INSTALL.md#6-the-browser-client-https-and-reverse-proxies)).
 [INSTALL.md](INSTALL.md) covers bind mounts, an automatic first-run sysop, upgrades, and running
 without Docker.
 
@@ -95,6 +137,7 @@ without Docker.
 
 | Client | Command |
 |---|---|
+| Web browser | `http://your-host:8023/` (desktop browsers, tablets and phones). Keyboard: digits choose, the first letter of each command, arrows, Enter, ESC, Home. |
 | Telnet (any OS) | `telnet your-host 2323` |
 | SSH (encrypted) | `ssh -p 2222 anyname@your-host`. There is no SSH password: the service's own sign-on screen appears inside the encrypted channel. |
 | SyncTERM / NetRunner | Telnet to `your-host:2323`. CP437 line drawing is detected automatically. |
@@ -116,7 +159,9 @@ reference is [CONFIGURATION.md](CONFIGURATION.md); the most common settings are:
 |---|---|---|
 | `SERVICE_NAME` | `PRODIGY CLASSIC REVIVAL` | Name in the title bar |
 | `TIMEZONE` | `America/Chicago` | Times shown to members |
-| `TELNET_PORT` / `SSH_PORT` | `2323` / `2222` | Host ports |
+| `TELNET_PORT` / `SSH_PORT` / `WEB_PORT` | `2323` / `2222` / `8023` | Host ports |
+| `WEB_BIND` | `127.0.0.1` | Address the browser client listens on (`0.0.0.0` for your network) |
+| `WEB_COOKIE_SECURE` / `WEB_TRUST_PROXY` | `false` | Set both to `true` behind an HTTPS reverse proxy |
 | `DEFAULT_LOCATION` | `53703` | Weather location for new members (ZIP or "City, Country") |
 | `ENABLE_GUEST_ACCESS` / `ENABLE_REGISTRATION` | `true` | Who can come in |
 | `DEFAULT_MODE` | `live` | `live` or `historical` |
@@ -142,7 +187,8 @@ explains that the information is unavailable. It never invents numbers.
 ## Administration
 
 Create the first administrator with `docker compose exec app prodigy-revival create-sysop`. There
-are no default credentials. Then sign on and **JUMP: SYSOP**. Command-line tools cover the rest:
+are no default credentials. Then sign on and **JUMP: SYSOP**: the full SysOp area is in the
+terminal, and the browser has member management, announcements, provider health and the audit log. Command-line tools cover the rest:
 
 ```sh
 docker compose exec app prodigy-revival list-members
@@ -169,6 +215,9 @@ To restore, stop the service, copy the snapshot over `/data/prodigy.db` and star
 they did in 1990. For anything beyond a private network, offer **SSH (port 2222)** and tell members
 to use it. You can also bind Telnet to localhost or a VPN with `TELNET_BIND=127.0.0.1`.
 
+**The browser client is plain HTTP on its own.** Serve it through a reverse proxy with HTTPS before
+anyone signs on over the Internet. The sign-on page warns members when it is not using HTTPS.
+
 The service uses:
 
 - Argon2id password hashing.
@@ -177,7 +226,10 @@ The service uses:
 - Idle and login timeouts.
 - Removal of control and escape sequences from member text.
 - Role-based admin access with an audit log.
-- A non-root, read-only, capability-free container.
+- For the browser: an HttpOnly, SameSite=Strict session cookie whose token is stored only as a hash,
+  CSRF tokens, an Origin check, a strict Content-Security-Policy, and screens built only from text
+  nodes, so member text can never become markup.
+- Non-root, read-only, capability-free containers.
 
 No admin interface is exposed on the network. Read [SECURITY.md](SECURITY.md) before you open the
 service to the Internet.
@@ -193,11 +245,11 @@ sports, shopping, moderated bulletin boards, electronic mail and games such as *
 it was one of the largest consumer online services. The original "Prodigy Classic" service closed on
 1 October 1999.
 
-Standard terminal clients cannot speak Prodigy's protocol, so this project interprets the design in
-ANSI/ASCII text. [HISTORICAL_ACCURACY.md](HISTORICAL_ACCURACY.md) separates what is documented from
-what is design interpretation, lists the sources, and explains the differences. The rendering layer
-is separate from the screens, so a graphical client could be added later
-([ARCHITECTURE.md](ARCHITECTURE.md)).
+Nothing today speaks Prodigy's protocol, so this project interprets the design twice. The browser
+client uses a fixed 640×480 screen in the 16-color EGA palette with original pixel art. The terminal
+version uses ANSI/ASCII text. [HISTORICAL_ACCURACY.md](HISTORICAL_ACCURACY.md) separates what is
+documented from what is design interpretation, lists the sources, and explains the differences.
+[ARCHITECTURE.md](ARCHITECTURE.md) shows how both front ends share one backend.
 
 ## Documentation
 

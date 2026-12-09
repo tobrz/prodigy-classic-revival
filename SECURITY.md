@@ -40,9 +40,22 @@ your backups so returning members don't see a "host key changed" warning.
 | Outbound requests | Only to the configured providers; time-outs, response size caps, bounded concurrency and per-host pacing |
 | Supply chain | Dependencies pinned with hashes (`requirements.lock`); CI runs `pip-audit`, Ruff security rules (Bandit) and a Trivy scan of the image |
 
+## The browser client
+
+| Control | Implementation |
+|---|---|
+| Sessions | A random 256-bit token in an `HttpOnly`, `SameSite=Strict` cookie (`Secure` with `WEB_COOKIE_SECURE=true`). The database stores only its SHA-256 hash. A new token is issued at every sign-on, so sessions can't be fixed in advance. Idle and absolute expiry are enforced on the server. |
+| CSRF | Every state-changing request needs the session's CSRF token in a header. Before sign-on it needs a custom header, which forces a CORS preflight that the server never approves. A foreign `Origin` is refused. |
+| XSS | The client builds every screen from DOM text nodes (`textContent`). No HTML from the server or from members is ever parsed. The Content-Security-Policy allows scripts, styles and images only from the service itself: no inline script, no `eval`, no framing (`frame-ancestors 'none'`). |
+| Other headers | `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`, a restrictive `Permissions-Policy`, `Cross-Origin-Opener-Policy` and `Cross-Origin-Resource-Policy`, and `Cache-Control: no-store` on API responses |
+| Same rules as the terminal | Sign-on uses the same Argon2id check, lockout, per-address throttling, registration limits, roles and audit log as Telnet and SSH. Browser sign-ons appear in members' login history as `web`. |
+| Limits | 64 KB request bodies; all text fields length-limited by the same services the terminal uses |
+| Exposure | Published on `127.0.0.1` by default. Serve it to the Internet only through an HTTPS reverse proxy ([INSTALL.md](INSTALL.md#6-the-browser-client-https-and-reverse-proxies)). |
+| Tracking | No third-party scripts, fonts, analytics or cookies other than the session cookie |
+
 ## What it does not do
 
-- It does not encrypt Telnet (see above).
+- It does not encrypt Telnet (see above), and it does not serve HTTPS by itself. Use a reverse proxy.
 - It does not verify email addresses or real identities. Member IDs are pseudonymous.
 - Private mail is stored unencrypted in the database. The sysop (anyone with access to the host)
   can read it. Tell your members.

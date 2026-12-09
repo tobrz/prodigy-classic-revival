@@ -50,8 +50,40 @@ above confirm them. Treat them as reasonable reconstructions.
 
 ## Design interpretation
 
-Standard Telnet and SSH clients can't run Prodigy's graphical protocol, so everything visual here is
-a text-mode interpretation:
+### The graphical browser client
+
+The original client drew pages from NAPLPS, a vector and text description of a 4:3 screen that the
+PC rendered at whatever resolution its display adapter had (CGA, EGA, VGA, Hercules). There is no
+single "Prodigy resolution" to copy, so this project does not claim one.
+
+- **Canvas.** A fixed 640×480 logical screen keeps the 4:3 proportion and is a common resolution
+  of the period. On desktops it is scaled by whole numbers (2×, 3×) so pixels stay sharp. On phones
+  it is fitted to the screen width, keeping the proportion rather than redesigning the layout.
+- **Palette.** The 16-color IBM EGA palette, which NAPLPS pages on PC displays were limited to in
+  practice. Color assignments (cyan title bar, blue pages, yellow highlights, gray beveled command
+  buttons) are design choices that evoke the service, not measurements of particular screens.
+- **Layout.** A title bar with the page name, the time and a NEW MAIL indicator; a page area; an
+  advertising band across the lower part of the screen; and a command bar with NEXT, BACK, MENU,
+  JUMP, HELP, PATH, LOOK and EXIT. The documented elements are bottom-of-screen advertising,
+  toolbar navigation, JUMP words and the Highlights front page (see *Documented facts*). Their exact
+  placement and proportions here are an interpretation.
+- **Artwork.** Every picture (weather icons, section icons, ad illustrations, product pictures,
+  playing cards, the sign-on emblem, the maze view) is drawn procedurally for this project on a
+  `<canvas>` in the EGA palette. Nothing was traced or extracted from screenshots, and no Prodigy
+  logo is used.
+- **Typography.** The original drew its own NAPLPS text. The client uses the browser's standard
+  sans-serif and monospace fonts, in bold capitals for titles, so no font files are distributed.
+- **Mouse and keyboard.** The original was driven mainly by keyboard, with mouse support in later
+  versions. Both work here: click any choice or button, or use digits, command letters, arrows,
+  Enter and ESC.
+- **Transitions.** Short "connecting" steps at sign-on (under a second in total) recall the
+  dial-up sequence without artificial waits. Pages replace each other at once, with no modern
+  animation.
+
+### The ANSI terminal
+
+Standard Telnet and SSH clients can't run Prodigy's graphical protocol, so the terminal version is a
+text-mode interpretation:
 
 - **Layout.** An 80×25 ANSI screen: a cyan title bar with the page name, the time and a blinking
   NEW MAIL notice; a blue page area; a three-line color ad panel; a prompt line; and the command bar
@@ -91,7 +123,9 @@ No archival Prodigy content is presented as authentic, because none is included.
 
 ## Known differences from the original
 
-- Text characters instead of NAPLPS graphics, and keyboard-only navigation (no mouse).
+- The browser client draws original pixel art on a canvas rather than rendering NAPLPS; the
+  terminal uses text characters and is keyboard-only.
+- One member can be signed on in a browser and a terminal at the same time.
 - Free, unmetered service, with no Core/Plus distinction and no per-message mail fees.
 - Mail between members of this instance only; no gateway to the Internet.
 - Shopping is a clearly labelled simulation. No banking, brokerage or travel booking.

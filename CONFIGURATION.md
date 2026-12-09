@@ -34,6 +34,20 @@ sources are managed from *SysOp → News sources*.
 | `SESSION_TIMEOUT` | `900` | Seconds of inactivity before a signed-on member is disconnected |
 | `LOGIN_TIMEOUT` | `180` | Seconds allowed at the sign-on screens |
 
+### Browser client (`web` service)
+
+| Variable | Default | Description |
+|---|---|---|
+| `WEB_PORT` | `8023` | Host port for the browser client (the container always uses 8023) |
+| `WEB_BIND` | `127.0.0.1` | (compose only) Host address to publish it on. `0.0.0.0` makes it reachable from your network. |
+| `WEB_COOKIE_SECURE` | `false` | Mark the session cookie `Secure`. Set to `true` when the client is served over HTTPS. |
+| `WEB_TRUST_PROXY` | `false` | Trust `X-Forwarded-For` and `X-Forwarded-Host` from a reverse proxy. Only enable it with a proxy in front. |
+| `WEB_SESSION_HOURS` | `72` | A browser sign-on ends after this many hours |
+| `WEB_IDLE_MINUTES` | `120` | ...or after this many minutes without activity |
+
+Guest access, registration, the service name, the information mode and every data provider apply
+to the browser exactly as they do to Telnet and SSH.
+
 ## Storage
 
 | Variable | Default | Description |

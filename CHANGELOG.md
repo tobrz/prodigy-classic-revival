@@ -6,8 +6,39 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-09
+
+Three ways in: a graphical browser client joins Telnet and SSH on the same backend.
+
+### Added
+- **Graphical browser client** (`web` service, port 8023, local-only by default): a 640×480
+  EGA-palette screen with original pixel art. Sign-on and new-member enrollment, Today's
+  Highlights, news, weather with original weather icons, sports, markets and calculators, the
+  Message Center, bulletin boards with moderation, the simulated shop, all single-player games
+  (the maze in first person, blackjack with cards, checkers on a board), graphical ads with LOOK
+  pages, member services, and SysOp member management. Mouse and keyboard; whole-number scaling on
+  desktops; fits phones and tablets.
+- One account everywhere: browser, SSH and Telnet share members, mail, boards, scores,
+  preferences, saved places and announcements. Terminal screens now notice mail sent from the
+  browser (NEW MAIL) within seconds.
+- Browser security: hashed session tokens (migration 0002), HttpOnly/SameSite cookies, CSRF
+  tokens, an Origin check, a strict Content-Security-Policy, and text-only rendering.
+- `prodigy-revival serve-web` and `healthcheck --web`; settings `WEB_PORT`, `WEB_BIND`,
+  `WEB_COOKIE_SECURE`, `WEB_TRUST_PROXY`, `WEB_SESSION_HOURS`, `WEB_IDLE_MINUTES`.
+- Reverse proxy (Caddy, nginx), HTTPS and rollback instructions.
+- Browser screenshot gallery (`scripts/web_screenshots.py`).
+- Tests for the web API, session security, and a Telnet → browser → SSH → Telnet → browser
+  workflow.
+
 ### Changed
-- Installation builds the image from source (`docker compose up -d --build`); prebuilt GHCR images are not published for now.
+- Richer ANSI artwork: a night sky and an original terminal emblem on the sign-on screen, page
+  titles in an inset panel, and a small block picture for each ad category.
+- Installation builds the image from source (`docker compose up -d --build`); prebuilt GHCR images
+  are not published for now.
+
+### Fixed
+- A test race: the SIGN-ON COMPLETE screen no longer contains the Highlights title, which tests
+  waited for.
 
 ## [0.1.0] - 2026-12-09
 
@@ -43,5 +74,6 @@ First public release.
 - Test suite with mocked providers and end-to-end Telnet/SSH tests, including 20 concurrent
   sessions.
 
-[Unreleased]: https://github.com/tobrz/prodigy-classic-revival/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/tobrz/prodigy-classic-revival/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/tobrz/prodigy-classic-revival/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/tobrz/prodigy-classic-revival/releases/tag/v0.1.0

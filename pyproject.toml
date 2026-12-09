@@ -1,6 +1,6 @@
 [project]
 name = "prodigy-classic-revival"
-version = "0.1.0"
+version = "0.2.0"
 description = "An independent, open-source, Telnet/SSH homage to the early-1990s Prodigy online service, with live news, weather, sports and markets."
 readme = "README.md"
 license = "MIT"
