@@ -174,7 +174,7 @@ class WeatherReport(Screen):
             issued = parse_iso(rep.get("forecast_issued"))
             fetched = parse_iso(rep.get("_fetched_at"))
             footer = (f"Forecast issued {fmt_time(s, issued)}.  " if issued else "") + f"Retrieved {age(fetched)}."
-            c.text(2, f.bottom - 1, footer[:40], LIGHTGRAY, BODY_BG)
+            c.text(2, f.bottom - 1, footer[:76], LIGHTGRAY, BODY_BG)
             if s.mode == "historical":
                 c.text(40, f.bottom - 1, "(live data, even in historical mode)", LIGHTGRAY, BODY_BG)
             if err and stale:

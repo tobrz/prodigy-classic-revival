@@ -206,7 +206,8 @@ class NewsService:
                                                                   FeedSource.enabled.is_(True)))).scalars())
         oks = [x.last_ok_at for x in srcs if x.last_ok_at]
         last = max(oks) if oks else None
-        stale = last is None or (utcnow() - last) > timedelta(seconds=self.refresh_interval * 3)
+        # with no sources at all there is nothing to be out of date; the screen says so instead
+        stale = bool(srcs) and (last is None or (utcnow() - last) > timedelta(seconds=self.refresh_interval * 3))
         return last, stale, len(srcs)
 
     async def add_source(self, name: str, url: str, category: str) -> FeedSource:

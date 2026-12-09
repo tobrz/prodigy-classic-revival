@@ -65,4 +65,5 @@ ignore = ["S101", "S311", "RUF001", "RUF003", "E501", "S608", "ASYNC109", "E731"
 
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["S", "ASYNC"]
+"scripts/*" = ["S", "ASYNC", "E402"]
 "src/prodigy_revival/migrations/*" = ["I", "UP"]
