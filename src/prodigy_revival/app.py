@@ -125,6 +125,8 @@ class App:
         if s.admin_initial_password_file and s.admin_initial_password_file.is_file():
             pw = s.admin_initial_password_file.read_text(encoding="utf-8").strip()
             m = await self.accounts.register("System Operator", pw, role="sysop", member_id=s.admin_username)
+            # a password that sat in a file is treated as temporary: change it at first sign-on
+            await self.accounts.update(m.id, actor="system", must_change_password=True)
             from .services.catalog import seed_welcome
 
             await seed_welcome(self.db, m)

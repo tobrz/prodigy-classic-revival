@@ -154,7 +154,8 @@ class Accounts:
     async def update(self, pk: int, actor: str = "", **fields) -> Member | None:
         allowed = {"display_name", "role", "status", "location_query", "location_name", "location_lat",
                    "location_lon", "location_country", "term_charset", "term_mode", "term_color", "info_mode",
-                   "path_words", "watchlist", "saved_locations", "profile", "blackjack_chips", "locked_until"}
+                   "path_words", "watchlist", "saved_locations", "profile", "blackjack_chips", "locked_until",
+                   "must_change_password"}
         async with self.db.tx() as s:
             m = await s.get(Member, pk)
             if m is None:

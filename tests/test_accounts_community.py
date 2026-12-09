@@ -200,3 +200,17 @@ async def test_members_persist_across_app_restart(settings):
     async with a2.db.session() as s:
         assert (await s.execute(select(Member).where(Member.member_id == m.member_id))).scalar_one()
     await a2.shutdown()
+
+
+async def test_sysop_from_password_file_must_change(tmp_path):
+    from conftest import make_settings, offline_transport
+
+    from prodigy_revival.app import App
+
+    pw = tmp_path / "pw"
+    pw.write_text("initial-sysop-pass-1\n")
+    a = App(make_settings(tmp_path, admin_initial_password_file=pw), transport=offline_transport())
+    await a.startup(run_jobs=False)
+    r = await a.accounts.authenticate("SYSOP01A", "initial-sysop-pass-1")
+    assert r.member is not None and r.member.role == "sysop" and r.member.must_change_password
+    await a.shutdown()

@@ -1,0 +1,76 @@
+name: Docker
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "23 6 * * 1"   # weekly rebuild + scan picks up new base-image CVEs
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docker-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-scan:
+    name: Build, smoke test and scan
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write   # upload Trivy SARIF to code scanning
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: docker/setup-buildx-action@v3
+      - name: Build image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          load: true
+          tags: prodigy-classic-revival:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: Smoke test with docker compose (restart keeps data)
+        run: |
+          export IMAGE_TAG=ci
+          sed -i 's#ghcr.io/tobrz/prodigy-classic-revival:${IMAGE_TAG:-latest}#prodigy-classic-revival:ci#' compose.yaml
+          docker compose up -d --no-build
+          for i in $(seq 1 30); do
+            [ "$(docker inspect -f '{{.State.Health.Status}}' $(docker compose ps -q app))" = healthy ] && break
+            sleep 2
+          done
+          docker compose ps
+          printf 'ci-sysop-password-1' | docker compose exec -T app sh -c 'cat > /tmp/p && prodigy-revival create-sysop --password-file /tmp/p'
+          docker compose restart app
+          sleep 8
+          docker compose exec -T app prodigy-revival list-members | grep SYSOP01A
+          (sleep 3; printf 'GUEST\r'; sleep 3) | nc -q 2 localhost 2323 | tr -d '\033' | grep -a "Member ID"
+          docker compose exec -T app prodigy-revival backup
+          docker compose logs app | tail -20
+          docker compose down
+      - name: Trivy scan
+        uses: aquasecurity/trivy-action@0.33.1
+        with:
+          image-ref: prodigy-classic-revival:ci
+          format: sarif
+          output: trivy.sarif
+          ignore-unfixed: true
+          severity: CRITICAL,HIGH
+      - name: Upload scan results
+        if: always() && github.event_name != 'pull_request'
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: trivy.sarif
+      - name: Fail on fixable critical vulnerabilities
+        uses: aquasecurity/trivy-action@0.33.1
+        with:
+          image-ref: prodigy-classic-revival:ci
+          ignore-unfixed: true
+          severity: CRITICAL
+          exit-code: "1"
+          skip-setup-trivy: true
