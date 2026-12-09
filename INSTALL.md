@@ -14,7 +14,7 @@
 git clone https://github.com/tobrz/prodigy-classic-revival.git
 cd prodigy-classic-revival
 cp .env.example .env          # optional, but recommended: set SERVICE_NAME, TIMEZONE, DEFAULT_LOCATION
-docker compose up -d
+docker compose up -d --build  # builds the image from source, then starts it
 docker compose ps             # wait for "(healthy)"
 ```
 
@@ -34,14 +34,9 @@ ssh -p 2222 me@localhost        # encrypted; sign on at the service's own prompt
 
 ### Pinning a version
 
-`compose.yaml` uses `ghcr.io/tobrz/prodigy-classic-revival:${IMAGE_TAG:-latest}`. Put
-`IMAGE_TAG=0.1.0` (or `0.1`) in `.env` to stay on a release line.
+Check out a release tag before building: `git checkout v0.1.0 && docker compose up -d --build`.
 
-### Building from source instead of pulling
-
-```sh
-docker compose up -d --build
-```
+Prebuilt images on GHCR are not published at this time; always build from source as above.
 
 ## 2. Alternative: bind mounts and an automatic sysop
 
@@ -52,7 +47,7 @@ creates the sysop on first start from a Docker secret:
 mkdir -p data logs backups config secrets
 sudo chown -R 10001:10001 data logs backups          # the container runs as uid/gid 10001
 openssl rand -base64 18 > secrets/admin_password && chmod 600 secrets/admin_password
-docker compose -f compose.example.yaml up -d
+docker compose -f compose.example.yaml up -d --build
 cat secrets/admin_password                            # sign on as SYSOP01A with this
 rm secrets/admin_password                             # after your first sign-on
 ```
@@ -63,8 +58,8 @@ The service makes you change that password the first time you sign on.
 
 ```sh
 docker compose exec app prodigy-revival backup        # always back up first
-docker compose pull
-docker compose up -d
+git pull
+docker compose up -d --build
 docker compose logs --tail 20 app                     # "database migrated" ... "service ready"
 ```
 

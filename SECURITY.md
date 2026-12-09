@@ -53,7 +53,7 @@ your backups so returning members don't see a "host key changed" warning.
 
 ## Hardening checklist for a public instance
 
-1. Use the published image or build from a tagged release; keep it updated (`docker compose pull`).
+1. Build from a tagged release and keep it updated (`git pull && docker compose up -d --build`).
 2. Create the sysop with a long, unique password; don't share the sysop account.
 3. Prefer SSH; restrict or disable Telnet if you can.
 4. Put the host behind a firewall that allows only 2222 (and 2323 if you choose).

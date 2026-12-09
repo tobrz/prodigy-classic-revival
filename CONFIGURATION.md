@@ -4,7 +4,7 @@ All settings are environment variables. With Docker Compose, put them in `.env` 
 `compose.yaml` ([`.env.example`](.env.example) lists them all with comments). Every setting is
 optional: with none at all, the service starts with safe defaults and the free, no-key data sources.
 Variable names are case-insensitive. Changes take effect at the next start
-(`docker compose up -d`).
+(`docker compose up -d --build`).
 
 A few things can also be changed **while the service is running**, from *SysOp → Service settings*:
 the default information mode, guest access, the featured game, and the message of the day. News

@@ -4,13 +4,14 @@
 #   mkdir -p data logs backups config secrets
 #   sudo chown -R 10001:10001 data logs backups      # the container runs as uid 10001
 #   openssl rand -base64 18 > secrets/admin_password  # then: chmod 600 secrets/admin_password
-#   docker compose -f compose.example.yaml up -d
+#   docker compose -f compose.example.yaml up -d --build
 #   (sign on as ADMIN_USERNAME with that password, then delete secrets/admin_password)
 name: prodigy-classic-revival
 
 services:
   app:
-    image: ghcr.io/tobrz/prodigy-classic-revival:latest
+    image: prodigy-classic-revival:local
+    build: .
     restart: unless-stopped
     init: true
     env_file:

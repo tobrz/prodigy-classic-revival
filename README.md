@@ -81,13 +81,12 @@ You need Docker with the Compose plugin on Linux (amd64 or arm64), macOS or Wind
 git clone https://github.com/tobrz/prodigy-classic-revival.git
 cd prodigy-classic-revival
 cp .env.example .env            # optional: edit the service name, time zone, location, keys
-docker compose up -d
+docker compose up -d --build   # builds the image from source (about a minute), then starts it
 docker compose exec app prodigy-revival create-sysop    # choose the administrator password
 telnet localhost 2323
 ```
 
-That's all. `compose.yaml` pulls `ghcr.io/tobrz/prodigy-classic-revival:latest`; use `IMAGE_TAG=0.1.0`
-in `.env` to pin a release, or `docker compose up -d --build` to build from source. Accounts, mail,
+That's all. The image is built on your machine from this repository; no registry is needed. Accounts, mail,
 boards and settings live in the `prodigy-data` volume and survive upgrades and restarts.
 [INSTALL.md](INSTALL.md) covers bind mounts, an automatic first-run sysop, upgrades, and running
 without Docker.

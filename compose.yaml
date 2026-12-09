@@ -1,13 +1,13 @@
 # Prodigy Classic Revival - production compose file.
 #   1. cp .env.example .env     (edit as needed; everything is optional)
-#   2. docker compose up -d
+#   2. docker compose up -d --build      (builds the image from this source tree)
 #   3. docker compose exec app prodigy-revival create-sysop
 #   4. telnet localhost 2323   or   ssh -p 2222 guest@localhost
 name: prodigy-classic-revival
 
 services:
   app:
-    image: ghcr.io/tobrz/prodigy-classic-revival:${IMAGE_TAG:-latest}
+    image: prodigy-classic-revival:local
     build: .
     restart: unless-stopped
     init: true
