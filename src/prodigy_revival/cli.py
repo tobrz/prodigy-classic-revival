@@ -80,6 +80,8 @@ def main(argv: list[str] | None = None) -> int:
     sr.add_argument("member_id")
     sr.add_argument("role", choices=["member", "moderator", "sysop"])
     sub.add_parser("list-members", help="list members")
+    bk = sub.add_parser("backup", help="write a consistent snapshot of the database")
+    bk.add_argument("dest", nargs="?", default="/backups", help="directory (default /backups)")
     sub.add_parser("healthcheck", help="exit 0 if the Telnet/SSH port answers")
     args = p.parse_args(argv)
 
@@ -97,6 +99,24 @@ def main(argv: list[str] | None = None) -> int:
 
         Database(settings.db_url, settings.sync_db_url).migrate()
         print("Database is up to date.")
+        return 0
+    if cmd == "backup":
+        import sqlite3
+
+        if not settings.db_url.startswith("sqlite"):
+            print("backup supports the default SQLite database; use your database's own tools otherwise.")
+            return 1
+        src = settings.sync_db_url.removeprefix("sqlite:///")
+        dest_dir = Path(args.dest)
+        dest_dir.mkdir(parents=True, exist_ok=True)
+        dest = dest_dir / f"prodigy-{time.strftime('%Y%m%d-%H%M%S')}.db"
+        with sqlite3.connect(src) as a, sqlite3.connect(dest) as b:
+            a.backup(b)  # SQLite online backup API: safe while the service is running
+        key = Path(settings.data_dir) / "ssh_host_ed25519_key"
+        if key.exists():
+            (dest_dir / "ssh_host_ed25519_key").write_bytes(key.read_bytes())
+            (dest_dir / "ssh_host_ed25519_key").chmod(0o600)
+        print(f"Backup written to {dest}")
         return 0
     if cmd == "healthcheck":
         port = settings.telnet_port if settings.enable_telnet else settings.ssh_port

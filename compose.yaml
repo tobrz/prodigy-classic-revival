@@ -1,0 +1,58 @@
+# Prodigy Classic Revival - production compose file.
+#   1. cp .env.example .env     (edit as needed; everything is optional)
+#   2. docker compose up -d
+#   3. docker compose exec app prodigy-revival create-sysop
+#   4. telnet localhost 2323   or   ssh -p 2222 guest@localhost
+name: prodigy-classic-revival
+
+services:
+  app:
+    image: ghcr.io/tobrz/prodigy-classic-revival:${IMAGE_TAG:-latest}
+    build: .
+    restart: unless-stopped
+    init: true
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      # Ports inside the container are fixed; TELNET_PORT/SSH_PORT in .env choose the HOST ports.
+      TELNET_PORT: "2323"
+      SSH_PORT: "2222"
+      DATA_DIR: /data
+      LOG_DIR: /logs
+    ports:
+      - "${TELNET_BIND:-0.0.0.0}:${TELNET_PORT:-2323}:2323"
+      - "${SSH_BIND:-0.0.0.0}:${SSH_PORT:-2222}:2222"
+    volumes:
+      - prodigy-data:/data
+      - prodigy-logs:/logs
+      - prodigy-backups:/backups
+      - ./config:/config:ro
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 512M
+    healthcheck:
+      test: ["CMD", "prodigy-revival", "healthcheck"]
+      interval: 30s
+      timeout: 8s
+      start_period: 30s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+    stop_grace_period: 15s
+
+volumes:
+  prodigy-data:
+  prodigy-logs:
+  prodigy-backups:

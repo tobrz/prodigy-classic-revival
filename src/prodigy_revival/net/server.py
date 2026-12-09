@@ -107,6 +107,9 @@ class Server:
                 sock.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
         term = TelnetTerminal(reader, writer)
         await term.negotiate()
+        if term.closed:  # hung up during negotiation (e.g. a health-check probe): not a session
+            await term.close()
+            return
         await self.handle(term)
 
     async def start_telnet(self) -> None:
